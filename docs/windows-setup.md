@@ -1,6 +1,6 @@
 # Windows setup for the Bureau
 
-**Gate A is open.** Inference budget is $0. There is no approved spend or authorization to enable billable services. The installed CLI is local to this checkout. These instructions were checked against flyctl 0.5.42 help. No remote commands have been executed.
+**Gate A is open.** Inference budget is $0. There is no approved spend or authorization to enable billable services. The installed CLI is local to this checkout. The owner completed registration and Fly CLI login. Read-only inventory found zero Sprites on Dec 28. Skip the login block when already authenticated. In a new PowerShell session set the path variables from the first two lines, then set the organization and Sprite variables below without repeating login.
 
 ## Owner · register and sign in
 

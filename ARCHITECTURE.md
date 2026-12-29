@@ -1,122 +1,43 @@
-# Architecture | The North Pole Bureau of Financial Recovery
+# SANTA.EXE | Architecture D
 
-**Version 1.1 · 28 December 2026 · Implementation contract**
+## Authority and execution
 
-[prd.md](prd.md) owns policy semantics. [TASKS.md](TASKS.md) defines the verification gates. This document specifies a proposed deployment. Platform access, model availability and the actual build remain to be tested.
+React, Vite and TypeScript render snapshots in a Three.js cutaway. FastAPI accepts typed player commands and returns versioned world snapshots and event deltas. Python owns the simulation. SQLite stores each world's state and journal. The same finite step function runs headlessly, under HTTP and in a scheduled Sprite command. No browser is required for a step.
 
-## 1. Runtime and trust boundaries
+A world has an opaque ID, owner scope, revision, tick, rules version, seed, gravity, intervention budget, actor position, inventory, attachment graph, exit status and active plan. Authenticate ownership separately from the world ID. Bind commands to unique IDs. Apply a command once in a transaction conditional on the expected revision. Commit events and snapshot together. Deduplicate scheduled run IDs and serialize writers per world.
 
-| Component | Responsibility | Boundary |
-|---|---|---|
-| React, Vite, TypeScript | Render the Bureau desktop, case views and evidence | Browser receives view data only |
-| FastAPI on Sprites 2 | Serve private owner UI and read-only owner API | Restrict to operator access through a verified private route or authenticated tunnel |
-| Scheduled Python process | Run a finite investigation on the same Sprite | Shares application library and persistent storage with FastAPI |
-| Box connector | List, download and export through the Sprites gateway | Dedicated synthetic account with a grant limited to this Sprite |
-| PyMuPDF and text reader | Extract page text or numbered lines | Reject unsupported or oversized input before model processing |
-| Structured-output model | Identify document type, candidate facts, applicability and quoted evidence | No direct credentials, browsing, shell, arbitrary tools or write authority |
-| Python rules and SQLite | Verify facts, compute decisions, preserve history and queue exports | Sole authority for case state and totals |
-| ReportLab | Render a revision-specific PDF | Escaped text and local assets only |
-| Public static deployment | Serve a reviewed synthetic snapshot, sample PDF and replay | Separate build without network access to the owner API or Box |
+## First physical model
 
-**Data flow.** Box Inbox → scheduled scan → validated evidence → rules → SQLite transaction → PDF export queue → Box Dossiers. The owner reads committed snapshots. A deliberate, reviewed snapshot export supplies the public build. Use a separate deployment origin for that build. The personal agent itself must run on Fly.io Sprites.
+Use discrete rail positions 0 through 4. Start on the floor at 0. The hatch is at 3 and ceiling at 4. A climb advances one adjacent position along the rail. Opening the hatch requires a separate action at 3, an intact grip or valid support and an unbroken tick at that position. Simply hitting the ceiling cannot open it.
 
-## 2. Deployment contract
+## Commands during inference
 
-- Use a persistent directory outside the repository for SQLite, bounded staging files and pending PDF bytes. Set restrictive filesystem permissions. Test persistence after sleep and process restart.
-- Configure the Box connection in Fly, disable broad Sprite access and grant only the intended Sprite. Resolve the connected Box instance and its gateway base URL through Sprite connector discovery. Verify the actual available operations using the dashboard example. Never embed OAuth tokens in the Sprite, browser or repository.
-- Box grants broad account access. Use separate Inbox and Dossiers folder IDs and enforce them inside the adapter. List only direct Inbox files with pagination. Never ingest Dossiers or follow file-provided links. Limit writes to creating folders below Dossiers and uploading matching PDFs. No deletion or sharing changes.
-- Use native Sprites 2 command automations. Initial schedule is every 15 minutes in UTC. Temporarily use every minute for rehearsals if quotas allow. Restore the normal schedule or pause after judging. Use an absolute executable path, explicit working directory and the same data path as FastAPI. Verify configuration from the scheduled process itself.
-- Select a model with schema-constrained responses after a three-document extraction trial. Prefer a supported inference connector. Otherwise use an approved server-side secret mechanism. A coding assistant subscription does not establish runtime API access. Budget and validate actual inference before committing to a provider.
+Process player commands independently of the simulation clock, including during inference. Freeze simulation ticks and the gameplay countdown throughout inference waits and replanning delays. Never catch up elapsed ticks afterward. Serialize commands, tick steps and plan acceptance. Check command identity before the expected revision so a retry of the same command returns its recorded result. Reject conflicting ID reuse, stale new commands and interventions beyond the remaining budget without mutation.
 
-| Proposed configuration key | Expected value or validation |
-|---|---|
-| BUREAU_MODE | owner or replay, selected at build or startup. Reject unknown modes |
-| DATA_DIR | Absolute private persistent path, owner only |
-| BOX_INBOX_ID, BOX_DOSSIERS_ID | Distinct validated folder IDs, owner only |
-| MODEL_ID | Approved runtime model identifier, owner only |
-| MERCHANT_TZ | America/Los_Angeles for Tinsel Supply |
-| PUBLIC_SNAPSHOT | Relative asset path inside the replay bundle, replay only |
+For each accepted intervention immediately update the authoritative state, resolve support, displacement and impact, invalidate affected actions, debit one intervention and increment the world revision once in the same transaction. Publish the resulting events in revision order even when several share one tick. An intervention never advances the tick or satisfies the hatch dwell requirement. Revalidate the next action before advancing play.
 
-Fail closed on invalid owner configuration. The static replay must never fall back to the owner API. Keep the deterministic clock injectable only in tests and explicitly labeled offline fixtures.
+Discard any response whose revision or plan ID is obsolete at acceptance, even if gravity has flipped back. Keep at most one request in flight per world and one pending replan. Coalesce requests for replanning only, preserving every accepted intervention. Once the request finishes or times out, give Bernard a fresh observation of the latest revision if a new decision is needed. Count stale requests, retries and replans against finite session and global limits. Never reset limits on interference. Pause visibly when exhausted.
 
-## 3. Investigation algorithm
+## Gravity and support
 
-1. Acquire a nonblocking OS file lock in DATA_DIR. All scheduled and operator scans use this same lock. Record an overlap as skipped. On restart mark unfinished runs interrupted. Reconcile pending exports after the next complete inventory and before creating remote files.
-2. List all Inbox pages. Compare source IDs, revisions and content hashes. Download changed bytes through the connector. Cap at 5 MiB per file, 10 PDF pages, 40,000 extracted characters and 50 files per scan. Reject overflow visibly. Never silently truncate policy evidence.
-3. Accept UTF-8 TXT and parseable text PDFs only. Validate file signatures and extension, enforce parsing time and memory bounds, and reject encrypted, blank, scanned or malformed inputs. Treat all text as untrusted evidence. Flag unsupported documents for human review.
-4. Reuse verified extraction for identical bytes and extraction schema version. Preserve every source reference. For new content, request typed facts with verbatim citations. Validate types, merchant, identifiers, nonnegative integer cents, ISO dates, booleans, document identity and quoted spans against source text. Verify normalized values against cited text. Reject invented clauses. Never infer a negative personalization flag from silence.
-5. Join by exact normalized merchant and order ID. Associate a policy by merchant and explicit applicability. A receipt anchors the case. Hold unmatched confirmations for later matching. Ambiguous matches go to review. Duplicate receipts cannot create new cases. Conflicting active facts suspend the affected case.
-6. Use current validated revisions for decisions and retain superseded evidence for audit. A replacement or withdrawal invalidates dependent facts. Confirm removals only from a complete listing. Suspend an existing case whose receipt disappears. Never continue relying silently on withdrawn evidence.
-7. Reevaluate affected cases, all relevant cases after a policy change, and time-sensitive cases on each local date change. Apply [prd.md](prd.md) in order. Compute deadlines and amounts in code. The model cannot set eligibility. An unsupported clause affecting the outcome requires review.
-8. In one transaction commit the complete scan, evidence links, changed assessments, dated events and any pending export. Avoid network calls inside the transaction. On incomplete inventory or unassignable potentially relevant evidence, mark the scan stale, retain the last complete snapshot and block new dossiers until resolved.
-9. Process pending exports under the same lock. Recheck that each revision remains current and eligible. Cancel obsolete jobs. Refresh the owner view from committed data. Record run counts, duration and redacted errors.
+A gravity flip breaks an unsupported grip. A free actor moves to the new boundary, records distance and impact, loses climb progress and cancels the affected plan. A restrained actor stays if the load path holds. Once settled the actor can grip the rail again. Normal steady gravity permits ordinary rail climbing. Test both directions.
 
-### Reassessment invariants
+Use typed sockets and a small acyclic attachment graph. Each edge joins free compatible endpoints within reach. Enforce ownership, length, load limits and availability. The fixture defines coordinates, reach and capacities in integer units. Include an eye and steel patch within reach at the hatch. Hooks engage eyes, magnets contact steel, rope transmits tension only when taut and opposing displacement, and sweater sockets carry equipment. A body is restrained only by a continuous compatible path to a fixed surface that resists the current displacement and carries the load. Determine this from geometry and component properties. A worn item alone conveys no immunity. Reject invalid edits atomically. Recompute support after removal, overload or reversal.
 
-- A decision fingerprint covers normalized material facts, governing source revisions, applicable clauses, result, deadline and rules version. Exclude scan time, file listing order and cosmetic changes to presentation. Equivalent duplicate sources reuse the original canonical evidence when still present.
-- Compare against the **latest** fingerprint only. An unchanged result creates no new decision or export. A return to a previously seen state after an intervening change is a new revision.
-- Record a new decision when material evidence changes. Record a reopening when a previously decided case is reconsidered, or a resumption when missing evidence resolves a suspension. Link the previous decision and show a field-level explanation. A clock-only expiry is a dated transition, never an appeal.
-- Derive urgency at read time from the local date. If a snapshot predates the current local date, label it stale until refreshed. Suppress active totals and recommendations when stale. Retain historical facts with their timestamps.
+## Agent contract
 
-## 4. Persistent records
+On startup, completion, relevant interference, failed action or scheduled wake, build a compact observation containing the goal, available IDs, socket types, geometry, limits, recent outcomes and bounded relevant memory. Use factual counts of reversals during climbs. Omit test labels, solutions, private reasoning and other owners' histories.
 
-Enable foreign keys, use migrations and short transactions, and configure a bounded busy timeout. Use UTC instants for audit events and local dates for policy facts. Keep one writer at a time.
+Groq is the candidate planner, subject to free-account validation. Request a typed subgoal, one to four ordered actions and an optional short public summary. Begin with inspect, take, connect, disconnect, grip, climb, open and wait. Each verb has a closed argument schema. The model chooses components and endpoints. The validator may check feasibility but cannot silently replace a choice. No shell, filesystem, arbitrary URL or code tools.
 
-| Table | Essential fields and constraints |
-|---|---|
-| runs | run_id, started_at, finished_at, trigger, outcome, counts, error_code |
-| sources | source_id, box_file_id, revision, digest, kind, active, parse_status. Unique file and revision pair |
-| facts | fact_id, source_id, field, typed_value, page_or_line, quote, validation_status, schema_version |
-| cases | case_id, merchant, order_id, current_revision. Unique merchant and order pair |
-| decisions | case_id, revision, fingerprint, assessment, deadline, amount_cents, rationale, rules_version, run_id. Composite primary key on case and revision |
-| decision_facts | case_id, revision, fact_id, role. Preserve supporting and conflicting evidence |
-| events | event_id, case_id, run_id, timestamp, event_type, previous_revision, new_revision, reason |
-| exports | case_id, revision, status, digest, local_path, box_file_id, attempts, error_code. One row per case and revision |
+Release database locks before inference. Bind requests to world revision and plan ID. Discard stale responses. Validate the whole proposed sequence on a copy, then recheck each action before execution. Advance the expected revision after each own step. Interrupt on relevant external change. Reject unknown IDs, invented inventory and excess actions. Return bounded error codes for one optional retry within budget. On repeated failure or no progress pause with a visible reason.
 
-Include a private review queue for unassigned sources with their rejection reason in the owner summary. Keep cited excerpts and immutable assessment snapshots even after a document changes. Never expose private paths or raw Box response metadata in view data.
+Enforce server-side request, token, concurrency and time limits before dispatch. Deny calls on uncertain billing or exhausted quotas. Separate offline fixtures, recorded playback, live model operation and the fallback where the model selects among unranked feasible arrangements. Label that fallback as design selection.
 
-## 5. PDF and retry contract
+## Evidence and exchange
 
-For each current ELIGIBLE revision create **Dossiers/{order_id}/{order_id}-r{revision}.pdf** using validated safe identifiers. Include the fields in [DESIGN.md](DESIGN.md). Render once and reuse identical staged bytes on retry. Track PENDING, VERIFIED, FAILED and SUPERSEDED separately from case assessment.
+Persist ordered player inputs, accepted actions, outcome codes, revision, tick, relevant memory deltas, rules version and imported design snapshots. Replay without network access from a fixed initial state. Compare canonical gameplay checksums excluding wall time and provider latency. Save sanitized model metadata and measured usage separately.
 
-Before retrying an uncertain upload, look up the deterministic destination. Verify a matching remote file by downloading and comparing its digest. If a different file occupies that path, stop and report a conflict. Never overwrite blindly. Mark VERIFIED only after byte verification. Retain old verified dossiers as dated historical records. The owner interface only promotes the current eligible revision.
+Use a scoped Box folder through the Sprite connector. Export a versioned design ID, component roles, typed edges, physical requirements, trial conditions and measured result. Exclude free text and private identity. Cap documents at 16 KiB, eight components and seven edges for the first version. Reject unknown fields, links, cycles and incompatible versions. Map roles to local inventory, test on a copy and let the model decide whether to adopt. Deduplicate by origin, design ID and revision. Reconcile uncertain uploads before retry. Never follow unverified redirects or log signed locations. PDF output is optional.
 
-| Failure | Required response |
-|---|---|
-| Gateway revoked or unavailable | Mark stale, show last success, request reconnection for authorization errors |
-| Timeout, 429 or temporary server error | Honor retry guidance, limit to three attempts per run with backoff and resume on a future scan |
-| Invalid model response | Retry once with validation feedback, then suspend affected case or mark unassignable input stale |
-| Parser exceeds limits | Quarantine with a reason and request a supported replacement |
-| Upload succeeds but response is lost | Reconcile remote bytes before any further upload |
-| Disk full or transaction interrupted | Roll back incomplete writes, report degraded health and reconcile on restart |
-
-## 6. Read interfaces and privacy
-
-| Private GET route | Contract |
-|---|---|
-| /api/summary | Last complete run, freshness, urgency counts and nullable potential_total_cents |
-| /api/cases | Ordered case summaries with ID, item, assessment, deadline, amount_cents and next action |
-| /api/cases/{id} | Current assessment, supporting facts, history, revision and current export status |
-| /api/cases/{id}/dossier | Current verified eligible PDF only. Return 409 if stale or unavailable |
-| /health | Minimal process status without evidence, identifiers or configuration |
-
-Use 404 for unknown cases. Do not expose scan, upload, arbitrary URL fetch or merchant action endpoints. Operator actions run through a private command. Serve public replay data from a separate allowlisted serialization of the same view shapes. Use local sample assets, strip filenames containing private identifiers, provider IDs, signed URLs and logs. Disable public uploads. Verify the built bundle and network trace in a clean browser.
-
-### Evidence comparison and public capture
-
-Represent amendments as a typed effective purchase interval, deadline floor, rule type, retained conditions, authority and exact source spans. Resolve authority from explicit evidence. Compare overlapping, applicable rules before selecting a deadline. Divergent floors for the same obligation at equal authority with no precedence are a conflict. Store both citations and a review reason. A valid out-of-range amendment has no effect. Preserve the scan trace even when the decision fingerprint stays unchanged.
-
-For a reversal include the prior and current assessment IDs, dates, governing text and delta in the existing export transaction. A resumption must never receive a reversal notice. Reuse the staged PDF on retry.
-
-Generate the three alternative snapshots and the two-order comparison in isolated fixture runs through the production Python evaluator. Each snapshot contains a public scenario key, evaluation date, sanitized inputs and excerpts, prior and resulting assessments, explanation, supported deadline or null, and potential cents. For a nonqualifying order the contribution is zero. Export only reviewed fields. Bind the build to the tested evaluator revision and reject missing snapshots or mismatches against the expected table. Keep the recorded live workflow in a separate asset group.
-
-The browser reads these static assets by key. It holds the selected key and optional prediction in memory. Never recompute eligibility in TypeScript, accept arbitrary paths, expose a live endpoint or label fixture evaluation as a scheduled run. A missing asset produces an unavailable message. Reset clears the selection and restores the recorded case.
-
-## 7. Platform references
-
-Reviewed 28 December 2026. Confirm behavior in the target organization before release.
-
-- [Sprites 2 automations](https://docs.fly.io/sprites/sprites-2/automations) covers scheduling, command timeouts and missed runs.
-- [Sprites 2 connectors](https://docs.fly.io/sprites/sprites-2/connectors) covers discovery and gateway access.
-- [Fly.io ecosystem](https://fly.io/sprites/ecosystem/) documents Box permissions and transfer limits.
-- [Hack-mas](https://fly.io/hackmas/) defines the platform and submission requirements.
+Verify scheduled execution on the actual Sprite with a closed browser and independent timestamps. Persistence alone proves only recovery. Connector transfer, schedule reliability, Groq access, credits and quotas remain unverified. See [TASKS.md](TASKS.md).

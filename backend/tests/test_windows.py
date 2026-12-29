@@ -20,6 +20,43 @@ def fixture(*rules, today=NOW.date(), day=8, delivered=date(2026, 12, 10), exclu
 
 
 class WindowTests(TestCase):
+    def test_future_evidence_cannot_open_a_window(self):
+        for purchase, delivery in [(8, 29), (29, 30), (29, 28)]:
+            for rules in [(), (H1,)]:
+                with self.subTest(purchase=purchase, delivery=delivery, extended=bool(rules)):
+                    self.assertEqual(fixture(*rules, day=purchase, delivered=date(2026, 12, delivery)),
+                                     Window(A.SUSPENDED, None))
+
+    def test_today_and_unconditional_exclusion(self):
+        for purchase in (8, 28):
+            self.assertEqual(fixture(day=purchase, delivered=NOW.date()),
+                             Window(A.ELIGIBLE, date(2027, 1, 11)))
+        self.assertEqual(fixture(H1, delivered=date(2026, 12, 29), excluded=True),
+                         Window(A.EXCLUDED, None))
+        self.assertEqual(fixture(day=29, delivered=None, excluded=True), Window(A.SUSPENDED, None))
+
+    def test_unrepresentable_deadlines_and_boundary(self):
+        for days in (1, 10**40):
+            with self.subTest(days=days):
+                self.assertEqual(assess_window(today=date.max, purchased=date.min, delivered=date.max,
+                                               days=days, excluded=False), Window(A.SUSPENDED, None))
+        for bound in (date.min, date.max):
+            self.assertEqual(assess_window(today=bound, purchased=bound, delivered=bound,
+                                           days=0, excluded=False), Window(A.ELIGIBLE, bound))
+
+    def test_malformed_inputs(self):
+        for field, bad in [("purchased", "2026-02-30"), ("delivered", NOW),
+                           ("today", "2026-13-01"), ("days", True), ("days", 1.5)]:
+            args = dict(today=NOW.date(), purchased=NOW.date(), delivered=NOW.date(),
+                        days=0, excluded=False)
+            args[field] = bad
+            with self.subTest(field=field, value=bad):
+                self.assertEqual(assess_window(**args), Window(A.SUSPENDED, None))
+        with self.assertRaises(ValueError):
+            Extension(date.min, date.max, "2026-02-30")
+        with self.assertRaises(ValueError):
+            merchant_date(datetime.min.replace(tzinfo=timezone.utc), LA)
+
     def test_separate_stages_and_resumption(self):
         self.assertEqual(fixture(), Window(A.EXPIRED, BASE))
         self.assertEqual(fixture(H1), Window(A.ELIGIBLE, date(2027, 1, 15)))

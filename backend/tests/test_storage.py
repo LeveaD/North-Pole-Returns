@@ -34,7 +34,7 @@ class DatabaseTests(TestCase):
                        "'reversal',1,2,'amendment')")
             db.execute("INSERT INTO exports(case_id,revision,status) VALUES ('case',2,'PENDING')")
         with database(self.directory) as db:
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (1,))
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (len(MIGRATIONS),))
             self.assertEqual(db.execute("PRAGMA foreign_keys").fetchone(), (1,))
             self.assertEqual(db.execute("PRAGMA busy_timeout").fetchone(), (3000,))
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
@@ -75,7 +75,18 @@ class DatabaseTests(TestCase):
                 with self.assertRaises(sqlite3.OperationalError):
                     migrate(db)
             self.assertIsNone(db.execute("SELECT name FROM sqlite_schema WHERE name='partial'").fetchone())
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (1,))
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (len(MIGRATIONS),))
+
+    def test_upgrade_existing_v1_history(self):
+        with patch("bureau.storage.MIGRATIONS", MIGRATIONS[:1]):
+            with database(self.directory) as db, db:
+                self.seed(db)
+                self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (1,))
+        with database(self.directory) as db:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone(), (2,))
+            self.assertEqual(db.execute("SELECT current_revision FROM cases").fetchone(), (1,))
+            self.assertEqual(db.execute("SELECT quote FROM facts").fetchone(), ("USD 4.99",))
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
     def test_interrupted_write_and_newer_schema(self):
         with database(self.directory) as db:

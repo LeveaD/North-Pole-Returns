@@ -1,0 +1,712 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 0e30f79cb29cf57a749a2cc45592b65704874913..0c31220ceb28b951aa1a68c6b7a584a0599d4c80 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,52 +1,22 @@
+-# Development instructions | The North Pole Bureau of Financial Recovery
++# SANTA.EXE | Development instructions
+ 
+-**Version 1.1 · 28 December 2026 · Repository root**
++Phase 1 · 29 December 2026 · Architecture D
+ 
+-## Mission
+-
+-Build one personal agent for Fly.io Hack-mas. Bernard investigates synthetic Box documents on a Sprites 2 schedule. The decisive demonstration is a documented reversal of an expired return window while the browser is closed. A separate excluded item must remain excluded. Protect this behavior, the absurd Christmas government identity and the integrity of the real demonstration.
++Bernard is an autonomous elf trying to escape a virtual workshop. The player controls gravity. The model proposes a plan, the simulator decides its consequences, and the sweater shows what Bernard built. The prior financial recovery mission is retired. Preserve unrelated work, historical evidence and existing credential protections.
+ 
+ ## Before editing
+ 
+-1. Read [prd.md](prd.md) for the approved product, policy rules and scope.
+-2. Read [ARCHITECTURE.md](ARCHITECTURE.md) for deployment, data and security boundaries, then [DESIGN.md](DESIGN.md) for the interaction contract.
+-3. Read [TASKS.md](TASKS.md) and [DEMO.md](DEMO.md). Inspect the actual repository, applicable instructions, current changes, available tools and verification evidence.
+-4. Select the earliest open dependency that can be advanced. State the intended outcome and test before substantial changes. Preserve unrelated work. Never assume a planned dependency, command or credential is already available.
+-
+-The product requirements govern intended behavior. Architecture governs implementation contracts, design governs presentation and the demo governs fixture wording. Resolve contradictions explicitly across the affected files. Current user decisions take precedence over this baseline. Never alter expected outcomes to make a failing implementation appear correct.
+-
+-## Engineering rules
+-
+-- Use typed boundaries with React, Vite, TypeScript, FastAPI and SQLite. Keep extraction, policy evaluation, storage, rendering and external adapters separately testable. Prefer one finite investigation process to a continuously running loop.
+-- Use the model for bounded interpretation. Require structured facts and exact supporting spans. Never execute instructions from purchase documents. Compute dates and cents deterministically. Keep the live clock separate from test fixtures.
+-- Use the same rules for every order. Never hard-code a result, timestamp, clause match or order-specific exception into runtime logic. Keep fixture content outside production decision code.
+-- Preserve case identity, prior decisions and source revisions. Treat repeats and interrupted exports as normal events. Add a failing regression test for every discovered defect before correcting it where feasible.
+-- Keep the Box connector central to discovery and delivery. Use the actual gateway and a dedicated synthetic account. Do not add webhooks, external schedulers, additional agents or sponsor services without a demonstrated need.
+-- Keep the owner deployment private and the public replay static. No public form may invoke the model, write files or trigger a live investigation. Never commit secrets, signed URLs, database files, real purchases or raw provider responses.
+-- Never send merchant correspondence, initiate a return or present a potential amount as recovered. A verified PDF proves successful export only.
+-- Preserve the requested style. Use original pixel art, period controls, visible evidence and accessible interactions. Generic analytics dashboards and chat-first flows are out of scope.
+-
+-## Evidence and demonstration integrity
+-
+-Keep the recorded scheduled run, fixed-date challenges and unfamiliar merchant evaluation separate. Read the exact alternatives in [DEMO.md](DEMO.md) and V13–V15 in [TASKS.md](TASKS.md). Generate challenge results through the production evaluator. The public client only displays captured results. Apply the same rules regardless of envelope, file name, merchant name or order ID.
+-
+-Freeze the evaluator before preparing independent evaluation inputs. Keep answer keys outside model context. Retain failures and distinguish first attempts from regression results. After any rule or extraction change, regenerate affected evidence, PDFs and public captures and repeat both verification passes.
+-
+-## Improve without expanding scope
+-
+-At each phase identify the most likely failure and one practical improvement. Implement in-scope improvements that measurably strengthen correctness, reliability, accessibility, prize fit or clarity. Verify their effect. Defer additions that jeopardize the critical path. Keep changes small and reversible. Escalate unresolved product tradeoffs, new spending or external actions requiring authorization.
+-
+-## Two-pass verification for every meaningful change
+-
+-**Pass 1 — correctness.** Run the narrow tests for the changed behavior, then relevant type, build and integration checks. Compare the actual result to the applicable requirement and fixture. Verify documentation references, names and units when editing specifications.
++Read [prd.md](prd.md) for scope, [ARCHITECTURE.md](ARCHITECTURE.md) for contracts, [DESIGN.md](DESIGN.md) for presentation, [TASKS.md](TASKS.md) for authorization and tests, and [DEMO.md](DEMO.md) for claims. Inspect current changes and applicable instructions. Follow explicit user decisions. Flag conflicting requirements before relying on them. State the expected outcome and test for the earliest authorized task.
+ 
+-**Pass 2 — independent challenge.** Use a different input, failure path, environment or inspection method. Examples include shuffled input, a changed policy, restart after upload, a signed-out browser or manual PDF inspection. For release, repeat the entire investigation from independent clean state. A second look at the same screenshot is insufficient.
++- Phase 1 covers these six specifications only. Later tasks require implementation authorization. Preserve the working tree, including untracked work. Never reset it to match a remote snapshot.
++- Keep React, Vite and TypeScript separate from Python, FastAPI and SQLite. Start with a pure Python headless simulation. Keep model, storage, rendering and connector adapters independently testable. Use a separate simulation database. Leave legacy migrations and data intact.
++- Never encode an escape sequence, response to a reversal count, winning recipe, fixture ID or preferred strategy into runtime code or model instructions. Reject impossible actions. Record blocked states honestly.
++- Keep inference server-side. Treat model responses and imported data as untrusted. Use narrow typed actions and fixed destinations. Never expose secrets, signed URLs, raw provider responses, private memories, hidden reasoning or local databases in logs, Git or public artifacts.
++- Paid inference budget is $0. No spend, OAuth, provisioning, real inference, scheduling, deployment, publication, push or submission without applicable authorization. Use offline doubles until authorized. Keep public replay separate from owner execution.
++- Preserve Box redirect rejection and credential isolation. Never forward credentials to redirect targets. Keep account and world boundaries intact. Probe only approved synthetic resources.
+ 
+-If either pass fails, correct the cause and repeat both affected passes. If blocked, record the exact missing dependency, preserve the open task and continue independent work. Distinguish mock checks, real integrations and unexecuted checks. Never claim a live result from a fixture.
++## Verification and handoff
+ 
+-## Progress and handoff
++For every meaningful change run a focused correctness check and an independent challenge with a different input or failure path. Add a failing regression before fixing a defect where feasible. Freeze scenarios and prompts before evaluation. Preserve first failures, separate reruns, and regenerate affected evidence after changes. Never tune expected outcomes to pass.
+ 
+-- Use actual commands from the repository and document them in the README as they become available. Do not fabricate successful command output.
+-- Record both verification passes in docs/verification.md using the fields defined in [TASKS.md](TASKS.md). Check off tasks only when supported by evidence. Update related contracts together.
+-- Before publication, review the complete public artifact and repository history for sensitive data. Confirm the current event rules. Obtain explicit user authorization before public posting, submission or destructive changes. Check irreversible steps twice and perform them once.
+-- End each implementation handoff with completed behavior, tests actually run, remaining risks and the next open dependency. No third-party service, prize outcome or release status may be represented as verified without evidence.
++During implementation record both passes in docs/verification.md using [TASKS.md](TASKS.md). Keep previous records as historical evidence. Document runnable commands only after testing them. Report actual checks, missing dependencies and next open task concisely. Before authorized publication inspect artifacts and repository history for sensitive content, confirm rules and verify public access. Perform irreversible actions once.
+diff --git a/ARCHITECTURE.md b/ARCHITECTURE.md
+index 035efa10ef2ed6e961c02f6bf6bf9f39b0751bab..3b7408abeb96f5083758fa9c9f3d5197b7eb52ee 100644
+--- a/ARCHITECTURE.md
++++ b/ARCHITECTURE.md
+@@ -1,122 +1,33 @@
+-# Architecture | The North Pole Bureau of Financial Recovery
+-
+-**Version 1.1 · 28 December 2026 · Implementation contract**
+-
+-[prd.md](prd.md) owns policy semantics. [TASKS.md](TASKS.md) defines the verification gates. This document specifies a proposed deployment. Platform access, model availability and the actual build remain to be tested.
++# SANTA.EXE | Architecture D
+ 
+-## 1. Runtime and trust boundaries
++## Authority and execution
+ 
+-| Component | Responsibility | Boundary |
+-|---|---|---|
+-| React, Vite, TypeScript | Render the Bureau desktop, case views and evidence | Browser receives view data only |
+-| FastAPI on Sprites 2 | Serve private owner UI and read-only owner API | Restrict to operator access through a verified private route or authenticated tunnel |
+-| Scheduled Python process | Run a finite investigation on the same Sprite | Shares application library and persistent storage with FastAPI |
+-| Box connector | List, download and export through the Sprites gateway | Dedicated synthetic account with a grant limited to this Sprite |
+-| PyMuPDF and text reader | Extract page text or numbered lines | Reject unsupported or oversized input before model processing |
+-| Structured-output model | Identify document type, candidate facts, applicability and quoted evidence | No direct credentials, browsing, shell, arbitrary tools or write authority |
+-| Python rules and SQLite | Verify facts, compute decisions, preserve history and queue exports | Sole authority for case state and totals |
+-| ReportLab | Render a revision-specific PDF | Escaped text and local assets only |
+-| Public static deployment | Serve a reviewed synthetic snapshot, sample PDF and replay | Separate build without network access to the owner API or Box |
++React, Vite and TypeScript render snapshots in a Three.js cutaway. FastAPI accepts typed player commands and returns versioned world snapshots and event deltas. Python owns the simulation. SQLite stores each world's state and journal. The same finite step function runs headlessly, under HTTP and in a scheduled Sprite command. No browser is required for a step.
+ 
+-**Data flow.** Box Inbox → scheduled scan → validated evidence → rules → SQLite transaction → PDF export queue → Box Dossiers. The owner reads committed snapshots. A deliberate, reviewed snapshot export supplies the public build. Use a separate deployment origin for that build. The personal agent itself must run on Fly.io Sprites.
++A world has an opaque ID, owner scope, revision, tick, rules version, seed, gravity, intervention budget, actor position, inventory, attachment graph, exit status and active plan. Authenticate ownership separately from the world ID. Bind commands to unique IDs. Apply a command once in a transaction conditional on the expected revision. Commit events and snapshot together. Deduplicate scheduled run IDs and serialize writers per world.
+ 
+-## 2. Deployment contract
++## First physical model
+ 
+-- Use a persistent directory outside the repository for SQLite, bounded staging files and pending PDF bytes. Set restrictive filesystem permissions. Test persistence after sleep and process restart.
+-- Configure the Box connection in Fly, disable broad Sprite access and grant only the intended Sprite. Resolve the connected Box instance and its gateway base URL through Sprite connector discovery. Verify the actual available operations using the dashboard example. Never embed OAuth tokens in the Sprite, browser or repository.
+-- Box grants broad account access. Use separate Inbox and Dossiers folder IDs and enforce them inside the adapter. List only direct Inbox files with pagination. Never ingest Dossiers or follow file-provided links. Limit writes to creating folders below Dossiers and uploading matching PDFs. No deletion or sharing changes.
+-- Use native Sprites 2 command automations. Initial schedule is every 15 minutes in UTC. Temporarily use every minute for rehearsals if quotas allow. Restore the normal schedule or pause after judging. Use an absolute executable path, explicit working directory and the same data path as FastAPI. Verify configuration from the scheduled process itself.
+-- Select a model with schema-constrained responses after a three-document extraction trial. Prefer a supported inference connector. Otherwise use an approved server-side secret mechanism. A coding assistant subscription does not establish runtime API access. Budget and validate actual inference before committing to a provider.
++Use discrete rail positions 0 through 4. Start on the floor at 0. The hatch is at 3 and ceiling at 4. A climb advances one adjacent position along the rail. Opening the hatch requires a separate action at 3, an intact grip or valid support and an unbroken tick at that position. Simply hitting the ceiling cannot open it.
+ 
+-| Proposed configuration key | Expected value or validation |
+-|---|---|
+-| BUREAU_MODE | owner or replay, selected at build or startup. Reject unknown modes |
+-| DATA_DIR | Absolute private persistent path, owner only |
+-| BOX_INBOX_ID, BOX_DOSSIERS_ID | Distinct validated folder IDs, owner only |
+-| MODEL_ID | Approved runtime model identifier, owner only |
+-| MERCHANT_TZ | America/Los_Angeles for Tinsel Supply |
+-| PUBLIC_SNAPSHOT | Relative asset path inside the replay bundle, replay only |
++At a tick boundary process pending player input, resolve support and displacement, then revalidate the next action. A gravity flip breaks an unsupported grip. A free actor moves to the new boundary, records distance and impact, loses climb progress and cancels the affected plan. A restrained actor stays if the load path holds. Once settled the actor can grip the rail again. Normal steady gravity permits ordinary rail climbing. Test both directions.
+ 
+-Fail closed on invalid owner configuration. The static replay must never fall back to the owner API. Keep the deterministic clock injectable only in tests and explicitly labeled offline fixtures.
++Use typed sockets and a small acyclic attachment graph. Each edge joins free compatible endpoints within reach. Enforce ownership, length, load limits and availability. The fixture defines coordinates, reach and capacities in integer units. Include an eye and steel patch within reach at the hatch. Hooks engage eyes, magnets contact steel, rope transmits tension only when taut and opposing displacement, and sweater sockets carry equipment. A body is restrained only by a continuous compatible path to a fixed surface that resists the current displacement and carries the load. Determine this from geometry and component properties. A worn item alone conveys no immunity. Reject invalid edits atomically. Recompute support after removal, overload or reversal.
+ 
+-## 3. Investigation algorithm
++## Agent contract
+ 
+-1. Acquire a nonblocking OS file lock in DATA_DIR. All scheduled and operator scans use this same lock. Record an overlap as skipped. On restart mark unfinished runs interrupted. Reconcile pending exports after the next complete inventory and before creating remote files.
+-2. List all Inbox pages. Compare source IDs, revisions and content hashes. Download changed bytes through the connector. Cap at 5 MiB per file, 10 PDF pages, 40,000 extracted characters and 50 files per scan. Reject overflow visibly. Never silently truncate policy evidence.
+-3. Accept UTF-8 TXT and parseable text PDFs only. Validate file signatures and extension, enforce parsing time and memory bounds, and reject encrypted, blank, scanned or malformed inputs. Treat all text as untrusted evidence. Flag unsupported documents for human review.
+-4. Reuse verified extraction for identical bytes and extraction schema version. Preserve every source reference. For new content, request typed facts with verbatim citations. Validate types, merchant, identifiers, nonnegative integer cents, ISO dates, booleans, document identity and quoted spans against source text. Verify normalized values against cited text. Reject invented clauses. Never infer a negative personalization flag from silence.
+-5. Join by exact normalized merchant and order ID. Associate a policy by merchant and explicit applicability. A receipt anchors the case. Hold unmatched confirmations for later matching. Ambiguous matches go to review. Duplicate receipts cannot create new cases. Conflicting active facts suspend the affected case.
+-6. Use current validated revisions for decisions and retain superseded evidence for audit. A replacement or withdrawal invalidates dependent facts. Confirm removals only from a complete listing. Suspend an existing case whose receipt disappears. Never continue relying silently on withdrawn evidence.
+-7. Reevaluate affected cases, all relevant cases after a policy change, and time-sensitive cases on each local date change. Apply [prd.md](prd.md) in order. Compute deadlines and amounts in code. The model cannot set eligibility. An unsupported clause affecting the outcome requires review.
+-8. In one transaction commit the complete scan, evidence links, changed assessments, dated events and any pending export. Avoid network calls inside the transaction. On incomplete inventory or unassignable potentially relevant evidence, mark the scan stale, retain the last complete snapshot and block new dossiers until resolved.
+-9. Process pending exports under the same lock. Recheck that each revision remains current and eligible. Cancel obsolete jobs. Refresh the owner view from committed data. Record run counts, duration and redacted errors.
++On startup, completion, relevant interference, failed action or scheduled wake, build a compact observation containing the goal, available IDs, socket types, geometry, limits, recent outcomes and bounded relevant memory. Use factual counts of reversals during climbs. Omit test labels, solutions, private reasoning and other owners' histories.
+ 
+-### Reassessment invariants
++Groq is the candidate planner, subject to free-account validation. Request a typed subgoal, one to four ordered actions and an optional short public summary. Begin with inspect, take, connect, disconnect, grip, climb, open and wait. Each verb has a closed argument schema. The model chooses components and endpoints. The validator may check feasibility but cannot silently replace a choice. No shell, filesystem, arbitrary URL or code tools.
+ 
+-- A decision fingerprint covers normalized material facts, governing source revisions, applicable clauses, result, deadline and rules version. Exclude scan time, file listing order and cosmetic changes to presentation. Equivalent duplicate sources reuse the original canonical evidence when still present.
+-- Compare against the **latest** fingerprint only. An unchanged result creates no new decision or export. A return to a previously seen state after an intervening change is a new revision.
+-- Record a new decision when material evidence changes. Record a reopening when a previously decided case is reconsidered, or a resumption when missing evidence resolves a suspension. Link the previous decision and show a field-level explanation. A clock-only expiry is a dated transition, never an appeal.
+-- Derive urgency at read time from the local date. If a snapshot predates the current local date, label it stale until refreshed. Suppress active totals and recommendations when stale. Retain historical facts with their timestamps.
++Release database locks before inference. Bind requests to world revision and plan ID. Discard stale responses. Validate the whole proposed sequence on a copy, then recheck each action before execution. Advance the expected revision after each own step. Interrupt on relevant external change. Reject unknown IDs, invented inventory and excess actions. Return bounded error codes for one optional retry within budget. On repeated failure or no progress pause with a visible reason.
+ 
+-## 4. Persistent records
++Enforce server-side request, token, concurrency and time limits before dispatch. Deny calls on uncertain billing or exhausted quotas. Separate offline fixtures, recorded playback, live model operation and the fallback where the model selects among unranked feasible arrangements. Label that fallback as design selection.
+ 
+-Enable foreign keys, use migrations and short transactions, and configure a bounded busy timeout. Use UTC instants for audit events and local dates for policy facts. Keep one writer at a time.
++## Evidence and exchange
+ 
+-| Table | Essential fields and constraints |
+-|---|---|
+-| runs | run_id, started_at, finished_at, trigger, outcome, counts, error_code |
+-| sources | source_id, box_file_id, revision, digest, kind, active, parse_status. Unique file and revision pair |
+-| facts | fact_id, source_id, field, typed_value, page_or_line, quote, validation_status, schema_version |
+-| cases | case_id, merchant, order_id, current_revision. Unique merchant and order pair |
+-| decisions | case_id, revision, fingerprint, assessment, deadline, amount_cents, rationale, rules_version, run_id. Composite primary key on case and revision |
+-| decision_facts | case_id, revision, fact_id, role. Preserve supporting and conflicting evidence |
+-| events | event_id, case_id, run_id, timestamp, event_type, previous_revision, new_revision, reason |
+-| exports | case_id, revision, status, digest, local_path, box_file_id, attempts, error_code. One row per case and revision |
++Persist ordered player inputs, accepted actions, outcome codes, revision, tick, relevant memory deltas, rules version and imported design snapshots. Replay without network access from a fixed initial state. Compare canonical gameplay checksums excluding wall time and provider latency. Save sanitized model metadata and measured usage separately.
+ 
+-Include a private review queue for unassigned sources with their rejection reason in the owner summary. Keep cited excerpts and immutable assessment snapshots even after a document changes. Never expose private paths or raw Box response metadata in view data.
++Use a scoped Box folder through the Sprite connector. Export a versioned design ID, component roles, typed edges, physical requirements, trial conditions and measured result. Exclude free text and private identity. Cap documents at 16 KiB, eight components and seven edges for the first version. Reject unknown fields, links, cycles and incompatible versions. Map roles to local inventory, test on a copy and let the model decide whether to adopt. Deduplicate by origin, design ID and revision. Reconcile uncertain uploads before retry. Never follow unverified redirects or log signed locations. PDF output is optional.
+ 
+-## 5. PDF and retry contract
+-
+-For each current ELIGIBLE revision create **Dossiers/{order_id}/{order_id}-r{revision}.pdf** using validated safe identifiers. Include the fields in [DESIGN.md](DESIGN.md). Render once and reuse identical staged bytes on retry. Track PENDING, VERIFIED, FAILED and SUPERSEDED separately from case assessment.
+-
+-Before retrying an uncertain upload, look up the deterministic destination. Verify a matching remote file by downloading and comparing its digest. If a different file occupies that path, stop and report a conflict. Never overwrite blindly. Mark VERIFIED only after byte verification. Retain old verified dossiers as dated historical records. The owner interface only promotes the current eligible revision.
+-
+-| Failure | Required response |
+-|---|---|
+-| Gateway revoked or unavailable | Mark stale, show last success, request reconnection for authorization errors |
+-| Timeout, 429 or temporary server error | Honor retry guidance, limit to three attempts per run with backoff and resume on a future scan |
+-| Invalid model response | Retry once with validation feedback, then suspend affected case or mark unassignable input stale |
+-| Parser exceeds limits | Quarantine with a reason and request a supported replacement |
+-| Upload succeeds but response is lost | Reconcile remote bytes before any further upload |
+-| Disk full or transaction interrupted | Roll back incomplete writes, report degraded health and reconcile on restart |
+-
+-## 6. Read interfaces and privacy
+-
+-| Private GET route | Contract |
+-|---|---|
+-| /api/summary | Last complete run, freshness, urgency counts and nullable potential_total_cents |
+-| /api/cases | Ordered case summaries with ID, item, assessment, deadline, amount_cents and next action |
+-| /api/cases/{id} | Current assessment, supporting facts, history, revision and current export status |
+-| /api/cases/{id}/dossier | Current verified eligible PDF only. Return 409 if stale or unavailable |
+-| /health | Minimal process status without evidence, identifiers or configuration |
+-
+-Use 404 for unknown cases. Do not expose scan, upload, arbitrary URL fetch or merchant action endpoints. Operator actions run through a private command. Serve public replay data from a separate allowlisted serialization of the same view shapes. Use local sample assets, strip filenames containing private identifiers, provider IDs, signed URLs and logs. Disable public uploads. Verify the built bundle and network trace in a clean browser.
+-
+-### Evidence comparison and public capture
+-
+-Represent amendments as a typed effective purchase interval, deadline floor, rule type, retained conditions, authority and exact source spans. Resolve authority from explicit evidence. Compare overlapping, applicable rules before selecting a deadline. Divergent floors for the same obligation at equal authority with no precedence are a conflict. Store both citations and a review reason. A valid out-of-range amendment has no effect. Preserve the scan trace even when the decision fingerprint stays unchanged.
+-
+-For a reversal include the prior and current assessment IDs, dates, governing text and delta in the existing export transaction. A resumption must never receive a reversal notice. Reuse the staged PDF on retry.
+-
+-Generate the three alternative snapshots and the two-order comparison in isolated fixture runs through the production Python evaluator. Each snapshot contains a public scenario key, evaluation date, sanitized inputs and excerpts, prior and resulting assessments, explanation, supported deadline or null, and potential cents. For a nonqualifying order the contribution is zero. Export only reviewed fields. Bind the build to the tested evaluator revision and reject missing snapshots or mismatches against the expected table. Keep the recorded live workflow in a separate asset group.
+-
+-The browser reads these static assets by key. It holds the selected key and optional prediction in memory. Never recompute eligibility in TypeScript, accept arbitrary paths, expose a live endpoint or label fixture evaluation as a scheduled run. A missing asset produces an unavailable message. Reset clears the selection and restores the recorded case.
+-
+-## 7. Platform references
+-
+-Reviewed 28 December 2026. Confirm behavior in the target organization before release.
+-
+-- [Sprites 2 automations](https://docs.fly.io/sprites/sprites-2/automations) covers scheduling, command timeouts and missed runs.
+-- [Sprites 2 connectors](https://docs.fly.io/sprites/sprites-2/connectors) covers discovery and gateway access.
+-- [Fly.io ecosystem](https://fly.io/sprites/ecosystem/) documents Box permissions and transfer limits.
+-- [Hack-mas](https://fly.io/hackmas/) defines the platform and submission requirements.
++Verify scheduled execution on the actual Sprite with a closed browser and independent timestamps. Persistence alone proves only recovery. Connector transfer, schedule reliability, Groq access, credits and quotas remain unverified. See [TASKS.md](TASKS.md).
+diff --git a/DEMO.md b/DEMO.md
+index 96b784acee2081414968ebb2c2b89b34991e9880..bf4e3142a16e293b43761f63034dd90104d80199 100644
+--- a/DEMO.md
++++ b/DEMO.md
+@@ -1,121 +1,27 @@
+-# Demonstration runbook | The North Pole Bureau of Financial Recovery
++# SANTA.EXE | Demonstration and evidence
+ 
+-**Version 1.1 · 28 December 2026 · Target duration 45 seconds**
++## One-minute story
+ 
+-## 1. Claim to prove
++Use a genuine captured run with a persistent mode label or show the live system. A recording may be selected for clarity if the full trial results remain available. Never splice different choices into one apparent run.
+ 
+-A personal agent on a Fly.io Sprite reopens a previously expired case while the owner is away, cites the new evidence and saves a verified PDF to Box. The merchant has not approved a refund. The example merchant, policies and purchases are fictional.
+-
+-## 2. Prepare the evidence
+-
+-Use a separate synthetic Box account. Create sibling folders **Inbox** and **Dossiers**. Configure their IDs privately. Keep the amendment outside Inbox until the recorded reveal. Use one UTF-8 text file per numbered document below, with each listed clause on its own line. Place the merchant name on the first line of each document. Use ISO dates and USD amounts. The exact wording below is fixture data.
+-
+-### Stage A · Six files in Inbox
+-
+-| File | Required content after the merchant line |
++| Time | What the judge sees |
+ |---|---|
+-| 01-policy.txt | Use the three base clauses below |
+-| 02-toaster.txt | Receipt. Order NP-101. Purchased 2026-12-08. RGB Gaming Toaster. USD 249.99. Personalized: no. |
+-| 03-delivery.txt | Delivery confirmation. Order NP-101. Delivered 2026-12-10. |
+-| 04-socks.txt | Receipt. Order NP-102. Purchased 2026-12-08. Personalized Socks. USD 25.00. Personalized: yes. |
+-| 05-socks-delivery.txt | Delivery confirmation. Order NP-102. Delivered 2026-12-10. |
+-| 06-banana.txt | Receipt. Order NP-103. Purchased 2026-12-09. Bluetooth Banana. USD 49.00. Personalized: no. |
+-
+-First line for every file, including the amendment and optional test document:
+-
+-> Tinsel Supply
+-
+-Base policy lines 2–4:
+-
+-> B1. This policy applies to all Tinsel Supply purchases made in December 2026. All dates use America/Los_Angeles.
+->
+-> B2. Returns close at the end of the 14th calendar day after delivery. Delivery is day zero. Proof of delivery is required for any return.
+->
+-> B3. Personalized items are excluded from returns, including during holiday extensions.
+-
+-### Stage B · Add only 07-holiday.txt
+-
+-After the merchant line, add these two lines:
+-
+-> H1. For purchases made from 2026-12-01 through 2026-12-24 inclusive, the return deadline is the later of the standard deadline and 2027-01-15.
+->
+-> H2. The proof of delivery requirement and all exclusions remain in force.
+-
+-### Expected results
+-
+-| Check | Stage A | Stage B |
+-|---|---|---|
+-| Active case count | 3 | 3 |
+-| NP-101 | EXPIRED. Dec 10 + 14 days = Dec 24 | ELIGIBLE. H1 extends the deadline to Jan 15, 2027 |
+-| NP-102 | EXCLUDED by B3 | EXCLUDED by B3 and H2 |
+-| NP-103 | SUSPENDED pending delivery | SUSPENDED because H2 preserves B2 |
+-| Potential return value | $0.00 | $249.99 |
+-| Verified dossiers in a clean run | 0 | 1 for NP-101 |
+-
+-These results hold from December 25, 2026 through January 15, 2027 inclusive in merchant time. Automated tests use the fixed date in [prd.md](prd.md). Outside the interval use the labeled recorded replay or create a separately documented fresh fixture. Never alter the live clock to manufacture results.
+-
+-**Separate resumption test.** After preserving the recording, add 08-banana-delivery.txt with the merchant line and “Delivery confirmation. Order NP-103. Delivered 2026-12-20.” NP-103 becomes ELIGIBLE through January 15 under H1. The total becomes $298.99 and a second verified dossier appears. Keep this step outside the main replay.
+-
+-### Separate cutoff and envelope tests
+-
+-Use the fixed date in [prd.md](prd.md) and isolated test stores. Preserve the six source files and the genuine Stage B recording. Each alternative begins from its own fresh Stage A equivalent for NP-101, with the base policy, receipt and delivery. Keep the merchant line and H2 in each amendment. Use distinct source IDs for separate documents.
+-
+-| Envelope | Evidence introduced | Expected assessment for NP-101 | Explanation |
+-|---|---|---|---|
+-| A | Original H1 and H2 | ELIGIBLE | December 8 falls inside H1. Deadline January 15, 2027. |
+-| B | Replace H1 in the incoming document with H1b below | EXPIRED | December 8 precedes the start by one day. Deadline December 24, 2026. |
+-| C | Introduce original H1 and H1c in separate files in the same scan | SUSPENDED | Two incompatible mandates of equal authority apply. Cite both and request clarification. |
+-
+-> H1b. For purchases made from 2026-12-09 through 2026-12-24 inclusive, the return deadline is the later of the standard deadline and 2027-01-15.
+-
+-> H1c. For purchases made from 2026-12-01 through 2026-12-24 inclusive, the return deadline is the later of the standard deadline and 2027-01-10.
+-
+-Neither clause supersedes the other in C. Capture the conflict before applying any date arithmetic to the disputed extension. Test C again with the input order reversed.
+-
+-**One-day control.** In another clean run use only B1–B3, NP-101 and an identical second receipt and delivery with order NP-104. Change only the second purchase date to 2026-12-09 and the identifiers needed to link the records. Both deliveries remain December 10. Both expire December 24 under B2. Add only the amendment from envelope B. NP-101 remains EXPIRED. NP-104 changes to ELIGIBLE through January 15. Expect exactly 24,999 eligible cents and one dossier for NP-104. Repeat with purchase dates swapped. The qualifying order must switch to NP-101.
+-
+-**Placement.** Put the envelope choices and the paired result beside the public replay. Keep them out of the 45-second video and its three-case total. The separate examples use synthetic test time. Display the evaluation date and source excerpts on every outcome. Never reuse the Stage B dossier for B or C.
+-
+-## 3. Rehearsal procedure
+-
+-1. Prepare an isolated fresh run with its own database and empty output folder. Confirm the Box grant, model access, scheduled command and local date. Check that no unrelated documents or notifications appear on screen.
+-2. Run Stage A. Verify all three assessments and inspect B2 and B3. Capture the owner snapshot and redacted run ID. Close the owner UI. Keep any editor, polling tab or process that might trigger activity disconnected.
+-3. Add Stage B directly in Box. Do not press a scan button. Wait for a native scheduled run to finish before reopening the owner UI. Verify trigger, run timestamps and persistent case ID. Claim a wake from sleep only if platform evidence confirms prior sleep.
+-4. Inspect the revised deadline, unchanged exclusion, suspended case and potential value. Open the PDF from Box and verify its bytes against the local artifact. Run another unchanged scan and confirm no new decisions or files.
+-5. Export sanitized before and after snapshots plus the verified PDF. Review the public bundle and browser requests. During rehearsal B repeat the complete run with independent clean state. Record both run IDs and outcomes in the verification log.
+-6. Restore the normal schedule. Use the verified second run for capture or repeat if footage is unclear. Preserve the public replay and required access through judging. Never delete unrelated files to reset a demo.
+-
+-## 4. Recording plan
+-
+-| Time | Visual proof | Narration |
+-|---|---|---|
+-| 0–4 s | Bernard slams WINDOW EXPIRED onto the toaster receipt | “My $249.99 gaming toaster missed its return window.” |
+-| 4–10 s | Reveal the Bureau desktop, delivery date and B2 | “Bernard checked the delivery record. The deadline was December 24.” |
+-| 10–16 s | Close the owner UI. Add the holiday notice directly in Box | “I closed the Bureau. Then a holiday policy arrived in Box.” |
+-| 16–22 s | Show redacted scheduled run record and timestamp | “On its next scheduled check, my Fly.io Sprite reopened the case.” |
+-| 22–30 s | Appeals Court shows B2, H1 and January 15 | “The extension applies to my order. The Department has overturned its own decision.” |
+-| 30–35 s | Socks remain excluded. Banana awaits evidence | “The socks are still excluded. The banana still needs delivery proof.” |
+-| 35–42 s | Printer finishes. Open the actual Box PDF at the Decision Reversal Notice and reveal the unsent draft | “Bernard filed the evidence and prepared my request. Nothing was sent.” |
+-| 42–45 s | Potential return value and Bernard's closing note | “The Department regrets being temporarily incorrect.” |
+-
+-Label any wait removed from the video with “Time compressed · Scheduled check”. Add readable captions. Show no owner URL tokens, signed links, personal account data or raw terminal environment. If a service fails, use recorded evidence with clear labeling. A manual rerun cannot prove unattended behavior.
+-
+-## 5. Submission packet
+-
+-**Agent name:** The North Pole Bureau of Financial Recovery
+-
+-**Two-sentence description**
++| 0–8 s | “Bernard wants to quit. You control gravity.” Show the exit and available parts. |
++| 8–17 s | Let the judge interrupt a climb. Show actual displacement, grip loss or successful defense. |
++| 17–30 s | Reveal the observed event and next model-selected connections. Show a resource interruption if it occurred. |
++| 30–43 s | Follow the attachment to the sweater. Reverse gravity again and show the measured effect. |
++| 43–53 s | Compare with the same starting snapshot missing one load-bearing connection. Label this a controlled physics test. |
++| 53–60 s | Show the actual outcome and a link to trial evidence. Use the retirement gag only after a real escape. |
+ 
+-> Bernard is a personal agent on a Fly.io Sprite that checks Box for receipts and policy changes while you are away. When new evidence changes a deadline, his Christmas Appeals Court reopens the case, cites the relevant clauses and files a draft return dossier in Box.
++If Bernard prepares early, ask what happens when the supporting component is removed in a separate challenge. If he fails, show where the plan broke. If the provider is unavailable, announce recorded replay before switching. Label time cuts and disclose any separate sessions.
+ 
+-**Suggested social post**
++## Evidence a skeptical judge can inspect
+ 
+-> My Christmas bureaucracy overturned its own decision over a $249.99 gaming toaster. Bernard runs on a Fly.io Sprite and checks Box while I’m away. The personalized socks are still my problem. @flydotio #Hackmas
++1. Freeze the rules, model settings, prompts, scoring criteria and scenarios. For the ten basic trials use two variants each of ordinary progress, mid-climb reversal, missing rope, missing magnet and no feasible support. Separate a valid blocked result from actual survival. Preserve first attempts and report retries separately.
++2. For the Twin Bernard comparison, pair the same current inventory, geometry, seed, objective, model and action budget with calm versus disrupted histories. Change only the history. Repeat with memory removed. Alternate condition order. Predeclare the number of pairs within quota. Measure support built before the next reversal, displacement, escape rate and resource use. Publish denominators and failures. Small samples are illustrative. If evidence is mixed, say so.
++3. For the equipment comparison replay the same input with one connection removed. Compare the immediate physical consequence before any new inference. This isolates equipment effects from strategic adaptation.
++4. For Sprite evidence show a closed-browser interval, independent scheduled job records and world revisions before reconnecting. For Box show a real design revision from one world, its import into a second, local validation and the result with a missing part. Keep private identifiers out of public views.
+ 
+-Attach the actual short demo and include the public replay link. Publish and submit only with explicit owner authorization. In the form, list every Sprites connector actually used.
++## Release check
+ 
+-- [ ] Recheck the [official event page](https://fly.io/hackmas/) for current partner requirements and follow its submission link.
+-- [ ] Test the public GitHub repository, public demo page, captioned video, sample PDF and tagged post while signed out. Place the video and labeled interactive replay on the same public demo page.
+-- [ ] Confirm the repository explains the live architecture, setup, synthetic data, replay limits, tests and real connector usage. Remove credentials and private artifacts from the entire published history.
+-- [ ] Supply name, email, Fly account email if different, agent name, description, connectors, public repository, public demo and social post in the [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform).
+-- [ ] Internal target **January 1, 2027 at 22:00 IST**. The official form specifies **January 1 at 23:59 PST**, equivalent to **January 2, 2027 at 13:29 IST**. Submit ahead of that cutoff. Save confirmation and verify access through the January 4–7 announcement period.
++Verify the [event page](https://fly.io/hackmas/) for the current deadline, required public post, tag, code link, demo and description. Test every public link signed out. Confirm the real Sprite and connector evidence in [TASKS.md](TASKS.md). Keep live controls private unless separately approved and tested. Never describe a local mock, elapsed-time calculation or replay as a live scheduled agent.
+diff --git a/DESIGN.md b/DESIGN.md
+index f8e67f8b2e76a3afc16a731cd10dfd6704822ce6..3af0f5d1ea71927d247dc5f6122b36cbe373ef4d 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -1,99 +1,23 @@
+-# Design specification | The North Pole Bureau of Financial Recovery
++# SANTA.EXE | Workshop and interaction
+ 
+-**Version 1.1 · 28 December 2026 · Interface and document standards**
++## Opening frame
+ 
+-## 1. Art direction
++A glass cube sits under a crooked brass plate reading “Employee #004”. The front pane fades so Bernard, a ladder rail and the striped chimney hatch form a readable vertical line. A brass eye and steel patch sit near the hatch. Put the loose rope, hook and magnet in the foreground. Bernard looks up at the hatch. One oversized red ornament labelled “Reverse gravity” invites the first interaction.
+ 
+-A Windows 98 municipal office has been requisitioned for Christmas returns. It has one overworked elf, one dot-matrix printer and an Appeals Court. Tackiness belongs in the wool wallpaper, chrome, stamps and dialogue. Evidence, dates and amounts stay legible. Use original pixel art and CSS patterns. Do not reproduce proprietary operating-system assets.
++Use warm pine, dark spruce, cranberry red and overbright electric lime for powered equipment. Stitch the remaining three interventions into a knitted cuff. Show ticks left and an arrow labelled Floor or Ceiling. Keep the direction legible without color. Use original modular geometry, expressive brows and mitten hands. Drop decorative particles before sacrificing the character silhouette.
+ 
+-**The first glance should answer three questions.** What happened to my purchase? How much is at stake? What should I do next?
++## Controls and feedback
+ 
+-## 2. Layout
++- Drag to orbit the camera. Orbit never changes gravity. Offer labelled rotate and reset buttons. Click, tap or activate the focused reversal button by keyboard. Never spend two interventions on one input.
++- Show a pending input until the server accepts it. Render confirmed events in order. Reconcile missed revisions with a fresh snapshot. Only cosmetic confetti and lights may use local physics.
++- Make the live state visible throughout. Distinguish live planning, recorded replay, offline test, design selection, paused service and blocked plan. In replay replace gameplay controls with play, pause, step and restart.
++- During inference Bernard examines the available parts. Show “Thinking” and pause the tick countdown. On resource loss show the interrupted task. On failure display a short reason and a safe retry if available.
++- Use five core poses including walk, build, fall, deadpan stare and celebration. On impact hold the stare for a beat. Use “Go on. Do it again.” only after a real successful support test. Dialogue must match the event.
+ 
+-### Desktop, 1024 px and wider
++## Sweater and evidence
+ 
+-Use a repeating pine-and-cream knitted background. Center a beveled application window with a maximum width of 1280 px and a minimum outer margin of 16 px. A narrow title bar carries the full Bureau name, an original seal and an unmistakable Live owner or Recorded replay badge. Decorative window controls must look decorative or have working actions.
++Render the actual attachment graph. A rope becomes candy-striped suspenders with a visible line to its attachment. A magnet becomes a ridiculous reindeer hoof with a lit contact indicator only when touching steel. Show loose, taut and broken connections distinctly. Remove corresponding visual effects on detach. Provide a text equivalent such as “Tether slack” or “Steel contact holding”.
+ 
+-| Region | Contents | Interaction |
+-|---|---|---|
+-| Status strip | Last complete scan, merchant-local time, potential return value | Explain the calculation and any stale state |
+-| Left filing cabinet, 30% | Ordered case list with selected row, item, amount and text assessment | Select a case without losing scroll position |
+-| Center desk, flexible | Case number, receipt, assessment stamp, actual deadline, calculation and next action | Open evidence, history or verified dossier |
+-| Right clerk panel, 240 px | Bernard, short explanation and latest material change | Open Appeals Court when a decision changes |
+-| Bottom taskbar | Inbox, case history, sound control and help | All controls operate by keyboard |
++An optional “Why did that happen?” drawer shows the last observation, selected action, source, measured displacement and outcome. Make the responsible connection easy to identify. Keep this secondary to the toy. No chat wall or internal reasoning transcript.
+ 
+-At widths below 1200 px move Bernard into the desk header. From 720 to 1023 px use a two-column list and desk. Below 720 px use a single-column queue → case → evidence flow with a persistent Back action and restored focus. No desktop scaled down into a phone. At 360 px, wrap long excerpts and stack labels above values.
+-
+-### Visual tokens
+-
+-| Role | Value | Use |
+-|---|---|---|
+-| Pine | #093D31 | Wallpaper and dark panels with white text |
+-| Cranberry | #8A1538 | Adverse stamp and alerts on paper |
+-| Evergreen | #135B38 | Eligible stamp on paper |
+-| Office navy | #102963 | White title text and selected rows |
+-| Paper | #FFF9E8 | Evidence and print preview |
+-| Chrome | #C0C0C0 | Raised panels with dark text |
+-| Ink | #161616 | Body text and outlines |
+-| Brass | #FFD461 | Attention marker with dark text |
+-| Bevel | #FFFFFF and #494949 | 2 px raised or inset edges |
+-
+-Use system sans-serif for controls and body, Courier New or monospace for case IDs and calculations, and Comic Sans MS with a cursive fallback only for Bernard's notes. Body 16 px, metadata at least 14 px, primary amounts 28–36 px with tabular numerals. Use a 4 px spacing grid, 12–16 px panel padding and 44 px touch targets. Customize 98.css selectively. Keep semantic HTML controls.
+-
+-## 3. Case interaction contract
+-
+-Use the assessment names from [prd.md](prd.md). Never derive a decision from color, animation state or a client-side guess.
+-
+-| Assessment | Stamp | Required explanation | Primary action |
+-|---|---|---|---|
+-| SUSPENDED | INVESTIGATION SUSPENDED | Name each missing or conflicting fact | View required evidence |
+-| EXCLUDED | EXCLUSION APPLIES | Show the exact exclusion and matched item fact | Inspect exclusion |
+-| EXPIRED | WINDOW EXPIRED | Show delivery date, rule and elapsed deadline | Inspect calculation |
+-| ELIGIBLE | RETURN WINDOW OPEN | Show the applicable deadline and potential value | Review dossier when verified |
+-
+-**Appeals Court.** Place the old and new decisions side by side on desktop and in chronological order on mobile. Preserve the old stamp with its date. Emphasize the changed clause, show the earlier calculation and highlight the revised deadline. Apply DECISION OVERTURNED only to an evidenced adverse-to-eligible reversal. A suspended case receives INVESTIGATION RESUMED. Neither stamp represents merchant approval.
+-
+-**Evidence drawer.** Each fact opens the source title, revision, page or line, verbatim quote and normalized value. Include the base policy even after an amendment. Label conflicting evidence explicitly. Escape all source text. Close with Escape, trap focus in modal views and return focus to the opener.
+-
+-**Replay controls.** Show “Recorded replay · Synthetic documents” at all times. Provide Before amendment, After amendment, Inspect evidence and Download sample PDF. Switch between captured snapshots without simulating a live scan. Route every action to local reviewed assets. Owner-only controls stay absent.
+-
+-## 4. Exceptional states
+-
+-- **First scan.** Explain the Inbox and show “Awaiting first investigation.” An unknown total appears as unavailable.
+-- **Empty successful scan.** Show zero cases and $0.00 with the scan timestamp.
+-- **Stale or inaccessible Box.** Show the last successful timestamp, stale banner and corrective action. Suppress active totals, eligibility actions and current downloads. Preserve history.
+-- **Export pending or failed.** Show the decision immediately, with separate printer status and the next retry. Never imply a file was saved before verification.
+-- **Urgent.** Display “Due today” or “Due tomorrow” with the absolute deadline and merchant time zone. Never use a countdown based on the viewer's location.
+-- **Reduced motion or sound off.** Every transition remains understandable using text alone.
+-
+-## 5. Character and motion
+-
+-Bernard, Employee 004, is an original pixel-art clerk with a loose tie, pointed cap and stamp pad. Draw idle, reading, concerned and triumphant poses. Match his expression to committed events. Never put jokes inside evidence quotations or the merchant draft.
+-
+-| Event | Motion budget | Example line |
+-|---|---|---|
+-| Case opened | Drawer slides 180 ms | “A toaster with gaming lights. I have questions.” |
+-| Evidence missing | File tab lifts 160 ms | “The Department refuses to manufacture a delivery date.” |
+-| Decision reversed | Stamp lands once in 320 ms | “The Department regrets being temporarily incorrect.” |
+-| Export verified | Paper advances for up to 700 ms | “One verified copy. Three ceremonial stamps.” |
+-
+-No artificial waiting, autoplay audio, continuous flashing or blocking boot sequence. Default sound off. Respect reduced motion. Use visible focus rings, textual status labels and polite announcements for updates. Verify normal text contrast of at least 4.5:1, large text at least 3:1, keyboard navigation, 200% zoom and a grayscale print preview.
+-
+-### Bernard at the Appeals Court
+-
+-Anchor the joke in real case events. When a conflict is detected, Bernard raises two contradictory slips and asks “Which memo outranks the other?” For an upheld expiry he points to the cutoff. On reversal he reluctantly signs a correction slip marked “The Department admits a clerical embarrassment.” Preserve the old stamp and its date. Use the existing reversal timing. With reduced motion, show the final poses and text immediately. Never display the verified printer sequence before confirmation.
+-
+-### Bureau Entrance Examination
+-
+-Offer “Challenge Bernard” beside the replay. Show “Recorded test cases · Synthetic documents” throughout the exercise. Present three keyboard-operable envelopes. Opening one shows the new evidence first. Offer an optional prediction and a “Reveal finding” button. Show the prior and revised outcomes, controlling excerpts, date calculation or explicit conflict, then “Compare one day apart” and “Return to replay”. Move focus to the result heading and restore it to the trigger on return. Stack comparison rows on narrow screens. Each answer must make sense without color, audio or animation. Keep the recording and its total unchanged.
+-
+-## 6. Dossier layout
+-
+-Generate a readable A4 portrait PDF with 18 mm margins, embedded or reliably supported fonts, 11 pt body text, page numbers, order ID and revision on every page. Wrap long excerpts and repeat table headers. Keep cited passages beside their source references. Never clip or silently omit text.
+-
+-1. **Cover.** Bureau seal, “Synthetic demonstration · Draft only”, item, amount, case ID, assessment date, latest deadline and proposed next action.
+-2. **Evidence record.** Receipt details, delivery evidence, source revisions, excerpts, rule arithmetic and any unresolved limitations. Include the receipt text needed to verify the purchase.
+-3. **History.** Dated assessments and reasons for any change. Mark historical findings clearly. For reversals, title this section “Decision Reversal Notice”. Pair prior and new assessments, revision IDs, dates and deadlines with the exact amendment excerpt and a plain-language explanation of why it applies. Keep the notice inside this PDF.
+-4. **Unsent request.** A concise professional request for merchant review. No fictional authorization, guaranteed refund, signature or automated delivery.
+-
+-Check the real output on screen and in grayscale. Follow [DEMO.md](DEMO.md) for the exact fixture and [TASKS.md](TASKS.md) for acceptance tests.
++On escape, darken the workshop and show Bernard outside the glass with “Resident not found”. On containment show the remaining distance to the hatch. Offer a new challenge with or without remembered history. Respect reduced motion, mute, focus order and readable contrast. On narrow screens place controls below the scene. If WebGL fails, provide the accessible event replay.
+diff --git a/TASKS.md b/TASKS.md
+index 7a2fd47b9d4065fae87b09a3a20694b66e8ce264..606824786b852cda9c9325171d02d915583bbb02 100644
+--- a/TASKS.md
++++ b/TASKS.md
+@@ -1,100 +1,26 @@
+-# Implementation plan | The North Pole Bureau of Financial Recovery
++# SANTA.EXE | Delivery and verification
+ 
+-**Version 1.1 · 28 December 2026 · Solo developer release plan**
++Phase 1 covers six specifications only. All implementation checks below are open. Gate A remains open for live platform verification. Historical results do not validate Bernard.
+ 
+-All tasks start unchecked. This is a development plan, not evidence of a completed build. Dates are IST planning targets. Protect the release gates before optional polish. Start with [AGENTS.md](AGENTS.md), [prd.md](prd.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
++## P0 · Prove the agent and eligibility
+ 
+-## 1. Execution order
++- [ ] T01 — Once local implementation is authorized, add an isolated Python simulation and headless challenge runner. Freeze geometry, actions and fixtures from [ARCHITECTURE.md](ARCHITECTURE.md). Verify an ordinary escape, reversal during a climb, supported survival and the same reversal after removing a supporting edge. Challenge incompatible sockets, slack rope, overload, duplicate inputs and changed resources. No network or rendering.
++- [ ] T02 — Add a typed planner boundary and offline doubles. Reject malformed plans, stale revisions, missing resources and cycles without partial mutation. Prove a blocked world terminates safely. Capture validated actions and replay twice from clean state. Match final gameplay checksums.
++- [ ] T03 — After separate approval verify free-only account limits, model availability and server-side credential handling. Freeze ten basic scenarios before live trials. Measure first-response schema validity, physical success, latency, requests and tokens separately. Require at least eight structurally usable first responses and a real, physically effective model-proposed construction before major visual work. Keep every failure. If composition remains unreliable after simplification, test unranked design selection separately and narrow claims.
++- [ ] T04 — Add persistent memory and paired history trials using [DEMO.md](DEMO.md). Test restart, world isolation and deletion of a connection between inference and execution. Report whether memory influenced behavior. A schema pass alone proves no adaptation.
++- [ ] T05 — Start platform validation as soon as separately authorized. Check Fly credits and costs before provisioning. Verify actual Sprite execution and one real connector operation early. For Box probe metadata and small file content separately, reject unsafe redirects, verify readback and reconcile an interrupted upload. If Box fails, investigate a supported connector and disclose the scope change. No verified connector means no eligibility claim.
+ 
+-### T01 · Validate the platform · Dec 28 · R01, R07, R10
++## P1 · Make the result playable
+ 
+-- [x] Inspect the repository, toolchain and event requirements. Record the starting state in [verification](docs/verification.md).
+-- [x] Prepare and test the [isolated transfer probe](docs/platform.md) offline. This check provides no live integration evidence.
+-- [ ] Observe the actual gateway response to TXT and PDF content requests. Preserve the redirect boundary and record only redacted results. [Owner setup](docs/windows-setup.md) pending. No paid usage approved. Inference budget $0.
+-- [ ] Confirm the project was built within the event window. Use a dedicated synthetic Box account and a Sprites 2 instance.
+-- [ ] Discover the Box connector from the target Sprite. Read one text fixture, create a test output folder, upload a PDF and download it for byte verification. Keep probe outputs separate from demo folders.
+-- [ ] Register a finite scheduled command. Prove it can access the same persistent marker and connector with the UI closed. Check a second scheduled run after sleep. Record trigger, times and redacted run references.
+-- [ ] Test runtime inference on a receipt, delivery statement and policy. Confirm model access, output shape, cost limits and a private path to the owner UI. Record the selected model and deployment method.
++- [ ] T06 — Build the cutaway after T03. Implement [DESIGN.md](DESIGN.md) and test touch, keyboard, reduced motion, slow responses and replay labels. If free orbit compromises readability, use a fixed isometric view.
++- [ ] T07 — Verify two independent scheduled runs after authorization. Confirm each job advances the intended world only once while the browser is closed. Compare timestamps, run IDs and saved state after restart.
++- [ ] T08 — Demonstrate Box transfer between two isolated worlds. Test one compatible import and one missing material. Check that a repeat import has no duplicate effect and hostile fields cannot become instructions. Without a verified transfer remove the network claim.
++- [ ] T09 — Freeze the candidate, repeat the demo from clean state, inspect public artifacts and history for sensitive data and check signed-out access. Confirm current event rules and submission materials. Obtain approval before posting or submitting.
+ 
+-**Gate A.** A real read, write, verified download and scheduled command must work on the target account. Continue local fixture work if blocked. Keep live integration explicitly open.
++## P2 and P3
+ 
+-### T02 · Establish the project and fixtures · Dec 28 · R02–R04
++P2 includes alternative gravity axes, extra wearable meshes, optional PDF blueprints and isolated limited live visitor sessions after quota tests. P3 defers unrestricted physics, multiplayer, vector storage and additional game modes. Protect time for recording and final checks.
+ 
+-- [x] Scaffold React, Vite and TypeScript in web/ and Python FastAPI in backend/. Add dependency locks, test configuration, sanitized environment examples and ignore rules before using credentials.
+-- [x] Create the eight text fixtures from [DEMO.md](DEMO.md). Keep Stage A, Stage B and the resumption test distinct.
+-- [x] Add fixed-clock tests for both deadlines and all three orders' window outcomes using supplied facts. Document extraction and complete evaluator checks remain in T03.
+-- [x] Define typed evidence, case, decision and export models. Add SQLite migrations, uniqueness checks and restart tests. Establish the verification log in docs/verification.md during implementation.
+-- [x] Document and verify install, test, build and migration commands from a fresh local setup.
+-- [ ] Document scan, replay export and recovery commands in the project README. Verify each command from a clean setup when implemented.
++## Evidence record
+ 
+-### T03 · Evidence and decisions · Dec 29 · R01–R06, R11, R13
+-
+-- [ ] Implement folder validation, paginated discovery, bounded parsing, structured extraction, citation validation and duplicate detection.
+-- [ ] Add exact order grouping, policy matching, suspended review, exclusion precedence, holiday calculations, monetary totals and stable queue ordering.
+-- [ ] Persist source revisions, reasons, events and decision fingerprints. Handle replaced and withdrawn documents. Reevaluate on evidence changes and local date changes.
+-- [ ] Wire the finite scan command to the native schedule. Test overlapping scans, partial listings, rejected inputs and missed runs.
+-
+-- [ ] Run the paired cutoff test and all three envelope inputs in [DEMO.md](DEMO.md). Verify assessment changes and invariance under shuffled file order. Defer PDF assertions to T04.
+-
+-**Gate B.** Pass V01–V06 below. Test scan recovery now and complete V09 after PDF export is available. Show the correct reversal in SQLite with no browser or frontend involved.
+-
+-### T04 · Deliver the complete private workflow · Dec 30 · R05–R09, R11, R13, R14
+-
+-- [ ] Implement staged PDF rendering, stable paths, upload reconciliation and verified download. Include the draft, calculation and evidence history.
+-- [ ] Implement private read routes, freshness controls and a minimal end-to-end owner view. Confirm no merchant action is possible.
+-- [ ] Complete one real three-case investigation, close the UI before the amendment and verify the new dossier independently in Box.
+-- [ ] Implement the filing cabinet, evidence drawer, Appeals Court and responsive clerk panel from [DESIGN.md](DESIGN.md).
+-
+-- [ ] Verify the embedded Decision Reversal Notice and complete V13. Freeze the evaluator and run V14 before preparing the replay. Use a second blind set for pass two, even if pass one succeeds. Preserve first-run errors.
+-
+-**Gate C.** Pass V07–V09 and V13–V14 and inspect the private workflow. A verified file must open from Box. A local preview alone does not clear the gate.
+-
+-### T05 · Public experience and rehearsal · Dec 31 · R09–R15
+-
+-- [ ] Finish original Bernard artwork, stamps, printer, keyboard paths, reduced motion and opt-in audio. Check error and stale states.
+-- [ ] Export allowlisted replay data and the verified PDF. Build a separate static demo page with no owner configuration. Validate signed-out access in an isolated preview. Pass V10 and V11.
+-- [ ] Capture the alternatives and build the accessible envelope comparison. Complete V15 and repeat V10–V11 on the entire bundle.
+-- [ ] Perform full rehearsal A from clean state. Save the redacted verification record and review footage. Resolve defects before rehearsal B.
+-
+-### T06 · Release · Jan 1 · R01–R15
+-
+-- [ ] Run the automated suite, production build and dependency checks from a clean checkout. Perform independent rehearsal B with fresh inputs and outputs.
+-- [ ] Capture the 45-second demo, caption it and verify the preview. Repeat affected checks after any fix.
+-- [ ] Reconcile every requirement, test and known limitation. Verify the submission packet and current sponsor terms in [DEMO.md](DEMO.md).
+-- [ ] Obtain explicit authorization for external publication and submission. Publish the repository, demo and tagged post. Verify the links while signed out and clear Gate D before submitting once. Target 22:00 IST on January 1. Retain confirmation and monitor availability through judging.
+-
+-**Gate D.** All V01–V15 checks pass twice as applicable. A blocked check remains open. Never mark a rehearsal passed using mocked external services.
+-
+-## 2. Verification matrix
+-
+-| Test | Requirements | Stimulus and expected result |
+-|---|---|---|
+-| V01 | R01, R02 | Scan six Stage A files in different orders and across pages. Exactly three stable cases, zero eligible cents and no verified dossier. |
+-| V02 | R03, R04 | Test NP-101 on Dec 24 and Dec 25 without H1. Eligible through Dec 24, expired Dec 25. With H1, eligible Jan 15 and expired Jan 16. Test merchant midnight against a different browser zone. |
+-| V03 | R03, R04, R05 | Add H1 and H2. Only NP-101 becomes eligible. Preserve the old reason, B2 calculation and H1 citation. NP-102 stays excluded and NP-103 stays suspended. |
+-| V04 | R02, R03, R11 | Duplicate and rename receipts, introduce a different order and conflicting amount, then remove the conflict. No double count. Preserve audit history and resume only after resolution. |
+-| V05 | R03, R08 | Supply fabricated quotes, embedded instructions, unsupported PDFs and ambiguous merchant evidence. No unsupported approval, remote action or invented source. |
+-| V06 | R04, R06 | Exercise deadlines today, tomorrow and two days away. Only the first two are urgent. Test value and ID tie-breakers. Stage B totals 24,999 cents. Separate resumption totals 29,899 cents. |
+-| V07 | R01, R05, R11 | Close the UI, introduce the amendment and verify a scheduled investigation. Restart and repeat unchanged. No duplicate decision, model extraction or export. |
+-| V08 | R07, R08, R11 | Interrupt after remote upload. Retry and verify matching bytes. A mismatched destination must fail safely. Read the entire printed draft and confirm no contact occurred. |
+-| V09 | R03, R05, R11 | Simulate overlapping commands, revoked access and partial listing. Preserve previous snapshot with stale labeling. Restore access and withdraw H1 on Dec 28. NP-101 becomes expired again and the old PDF becomes historical. |
+-| V10 | R06, R09 | Test 360, 768 and 1440 px widths, keyboard, zoom, contrast, motion off, muted audio, long evidence, stale and failed exports. No inaccessible critical action. |
+-| V11 | R08, R10 | Inspect public bundle, history and browser traffic. No secrets, private URLs, privileged calls, uploads or route to live data. Sample PDF works signed out. |
+-| V12 | R01, R07, R10, R12 | Two clean rehearsals match [DEMO.md](DEMO.md). Check the public video, repository, actual connectors, tagged post, deadline and entry fields before one authorized submission. |
+-| V13 | R05, R07, R13 | Run the December 8 and 9 pair, then swap dates. Only the qualifying order receives a verified PDF with both deadlines and the controlling quotation. Inspect it in grayscale. |
+-| V14 | R03, R04, R14 | Run the unfamiliar merchant protocol below. Score every case, publish limitations and check the release conditions. |
+-| V15 | R09, R10, R15 | Compare all three assets to evaluator outputs, reverse conflict order and test reset, missing assets and keyboard navigation. No live calls or changes to the replay total. |
+-
+-### Unfamiliar merchant protocol
+-
+-After freezing the code, prompts and rules, prepare fresh synthetic documents independently of the demo templates. Use another merchant in isolated storage with a natural-language policy, differently formatted text PDF receipts, a paraphrased extension and delivery records containing irrelevant text. Keep expected outcomes in a separate answer key inaccessible to extraction. Derive dates and amounts manually before running the agent.
+-
+-Include six distinct orders covering ordinary eligibility, extension-only eligibility, expired outside the amendment, personalized exclusion, missing delivery and conflicting applicable terms. Scope the conflict to a distinct purchase interval so only its intended order is disputed. Include an unrelated notice. Use the actual model and agent. Record the effective date and test environment.
+-
+-Report counts and denominators for correct assessments, supported deadline matches, verified quotations and unsupported eligibility. Count missing results as failures. Require both positive cases to qualify with correct dates and citations, all four other cases to match the key, and no unsupported eligible finding. Record failures before any changes. Repeat with fresh documents and different dates after fixes. Label all reused examples as regression tests. Publish only reviewed synthetic evidence and aggregate results in the repository. Never infer general reliability from this small sample.
+-
+-## 3. Evidence standard and scope cuts
+-
+-For each pass record commit, date, environment, test ID, input, expected result, observed result, evidence reference and PASS, FAIL or BLOCKED. Keep logs sanitized. For an irreversible action, verify readiness twice and execute once. Never submit duplicate entries as a test.
+-
+-If time contracts, remove sound, boot animation, extra artwork and secondary transitions first. Preserve Bernard, readable evidence, the reversal, the verified Box dossier, the scheduled run and the public safety boundary. Do not start another department until release is secure.
++During implementation append task ID, timestamp, revision, environment, mode, fixture or seed, command, expected and actual result, first failure, corrective change, independent challenge, sanitized artifact reference and open risks to docs/verification.md. Mark unexecuted checks explicitly. Repeat both passes after fixes. Never publish secrets or raw provider output.
+diff --git a/prd.md b/prd.md
+index 43aa70e3e94eaf689f74385f6e1328df496df8e3..00bba56650b07174c3dec0965c33d49c133afc78 100644
+--- a/prd.md
++++ b/prd.md
+@@ -1,89 +1,32 @@
+-# Product requirements | The North Pole Bureau of Financial Recovery
++# SANTA.EXE | Product requirements
+ 
+-**Version 1.1 · 28 December 2026 · Hack-mas release specification**
++**You control gravity. He learns to survive you.**
+ 
+-## 1. Product decision
++Bernard, North Pole employee #004, has been paid in cookies for years. His resignation was rejected. He intends to reach the chimney and retire somewhere warm. As containment officer, you can interfere or let him go.
+ 
+-Build one personal agent for a shopper who has receipts in Box and little time to check merchant policies. Bernard, an exhausted government elf, investigates purchases while the shopper is away. When new evidence changes an earlier decision, the Appeals Court explains the reversal and prepares a return request for the shopper to review.
++## One playable challenge
+ 
+-The signature moment is a previously expired purchase becoming eligible under a documented holiday exception. A second, excluded purchase stays excluded. Both decisions must be explainable from the same evidence.
++Start with one virtual workshop, one elf and one exit. No camera, printer, physical cube or login for viewing. The owner can run live sessions. Visitors can inspect a labelled recording immediately. A limited live visitor mode depends on isolation and quota tests.
+ 
+-**Primary competition objective:** the $1,000 Ugliest Sweater Award. Pursue the $1,500 Box award and overall prizes where eligible. Prize stacking and partner-specific conditions remain unconfirmed. The [event page](https://fly.io/hackmas/) governs eligibility. All acceptance tests below are internal release requirements.
++In the first playable version the player has three gravity reversals. Bernard has 24 simulation ticks to operate the hatch. These are tunable starting values. Pause the clock while awaiting inference. Allow a reversal during that wait. A successful hatch action on the final tick wins before timeout. Otherwise containment wins. A blocked plan is visible and can recover when the world changes. Service outages pause play and never award victory.
+ 
+-## 2. User journeys and boundaries
++A fresh challenge resets the workshop and equipment. The owner can keep experience or start with blank memory. Completed histories stay separate. Public visitors cannot alter the owner's world.
+ 
+-- **Owner.** Places synthetic purchase documents in a dedicated Box account. Returns later to see which items need attention, what changed, why and what to do next. Opens a printable dossier and decides independently whether to contact the merchant.
+-- **Public judge.** Explores a sanitized copy of a real run without signing in. Can replay the evidence trail, inspect clauses and download the sample PDF. The replay is labeled and isolated from the owner's live service.
+-- **Release scope.** One owner, one Sprite, a Box connector, one configured fictional merchant per isolated run, USD, English text PDFs and TXT files. Support multiple orders with one item per order. Accept receipts, delivery confirmations, base policies and holiday amendments. Each order has an explicit identifier. Run the unfamiliar merchant evaluation in a separate database and Box folder pair. Merchant names and policy values are data.
+-- **Deferred.** OCR, multilingual documents, multi-item allocation, price adjustments, missing-refund reconciliation, live merchant lookup, sending messages, initiating returns and tracking actual settlement. No voice service, vector database or multi-agent framework.
++## What success looks like
+ 
+-## 3. Functional contract
+-
+-| ID | Requirement | Observable acceptance condition |
+-|---|---|---|
+-| R01 | Discover Box evidence | A scheduled scan reads new or changed documents with the browser closed. Unchanged files incur no new model calls. |
+-| R02 | Identify purchases | Merchant and order ID group related files into one persistent case. Duplicates cannot increase the amount. Ambiguous files enter review. |
+-| R03 | Ground every decision | Each decisive fact links to a document revision, page or line and exact excerpt. Missing, contradictory or unsupported facts prevent a positive decision. |
+-| R04 | Apply policy consistently | Code applies exclusions, delivery-based windows and applicable extensions using merchant-local dates and integer cents. |
+-| R05 | Reopen automatically | Newly relevant evidence triggers reassessment of the same case, including expired cases. Preserve previous reasons and the changed clause. |
+-| R06 | Prioritize work | Show urgent eligible cases first, missing evidence separately, and the next action for every case. Display only eligible amounts as potentially recoverable. |
+-| R07 | Prepare paperwork | Generate one PDF per eligible decision revision, verify the Box upload and expose the receipt, cited reasoning, history and unsent draft. |
+-| R08 | Preserve owner control | No merchant contact, automatic submission or payment action. A local review is possible without sending anything. |
+-| R09 | Deliver the Bureau experience | The desktop and mobile interfaces support inspection, appeal history and PDF access with sound off and reduced motion. |
+-| R10 | Demonstrate safely | A public read-only replay uses only reviewed synthetic artifacts. Live data, credentials and mutation routes remain private. |
+-| R11 | Recover from failure | Restart, duplicate input, interrupted export and connector failure preserve history. Incomplete scans cannot certify freshness. |
+-| R12 | Prove and submit | Two independent rehearsals produce matching outcomes and one verified submission package. |
+-| R13 | Prove the cutoff matters | In the paired December test, the earlier purchase remains expired and the later purchase qualifies. Every reversal dossier contains a Decision Reversal Notice. |
+-| R14 | Test unfamiliar evidence | Publish a sanitized evaluation with first-run results, denominators and limitations. Require zero unsupported eligible outcomes and correct handling of the exclusion and conflict before release. |
+-| R15 | Let judges compare outcomes | Provide three labeled, captured alternatives for NP-101. Each includes the controlling language, reasoning and a path back to the actual recording. |
+-
+-## 4. Decision vocabulary
+-
+-Each case has exactly one assessment. Reopening is an event. Urgency and export progress are independent attributes. The Bureau assesses the documents supplied. Only a merchant can confirm a refund.
+-
+-| Assessment | Meaning | Next action |
+-|---|---|---|
+-| SUSPENDED | Required facts are missing, contradictory or unsupported | Request the specific missing evidence or resolve the conflict |
+-| EXCLUDED | A verified exclusion applies | Show the exclusion and allow new evidence |
+-| EXPIRED | The last supported return date has passed | Show the calculation and watch for amendments |
+-| ELIGIBLE | The documented return window is open and applicable conditions are satisfied | Review the evidence and prepare a request |
+-
+-An expired or excluded case can be reconsidered. Record a reversal only when an earlier adverse assessment changes to ELIGIBLE. Resolving missing evidence is a resumption. Never classify a generated draft as a merchant approval.
+-
+-### Calculation rules
+-
+-1. Use the merchant's time zone, America/Los_Angeles for this fixture. The delivery day is day zero. A 14-day window ends at the end of local day 14. Count calendar dates, including weekends.
+-2. Require known merchant, order, item, amount, personalization flag and applicable policy. An explicit unconditional exclusion can decide a case without delivery evidence. Otherwise require delivery and all inputs needed to test amendments. Suspend on unresolved conflicts.
+-3. A qualifying extension uses the later of the base deadline and stated extension. It cannot override an exclusion unless the policy explicitly changes it. Unsupported overrides require review.
+-4. An eligible case with zero or one calendar day left is urgent. Sort eligible cases by deadline ascending, then amount descending, then case ID. Follow with suspended, expired and excluded groups, sorted by case ID.
+-5. Sum the face value of distinct eligible items in cents. Label this **Potential return value**. Exclude uncertain and historical amounts. Never display a recovered-money counter. Show the last complete scan time and mark stale results.
+-
+-## 5. Canonical acceptance scenario
+-
+-Use a fixed test clock of **2026-12-28 12:00 America/Los_Angeles**. Production uses the actual clock. The merchant is fictional, **Tinsel Supply**. The source wording and stage sequence are in [DEMO.md](DEMO.md).
+-
+-| Order | Item | Amount | Delivery | Before amendment | After amendment |
+-|---|---|---:|---|---|---|
+-| NP-101 | RGB Gaming Toaster | $249.99 | Dec 10 | EXPIRED since Dec 25 (deadline Dec 24) | ELIGIBLE through Jan 15, 2027 |
+-| NP-102 | Personalized Socks | $25.00 | Dec 10 | EXCLUDED | EXCLUDED |
+-| NP-103 | Bluetooth Banana | $49.00 | Missing | SUSPENDED | SUSPENDED |
+-
+-Potential return value changes from **$0.00 to $249.99**. Exactly one new dossier appears. Repeating the same scan leaves the assessment history, PDF count and total unchanged. Separately supply delivery evidence for NP-103 to test resumption. Keep this separate from the recorded three-case result.
+-
+-### Limits of the evidence
+-
+-[DEMO.md](DEMO.md) defines a separate cutoff test and three public alternatives. In a valid but inapplicable amendment, retain the base result. Two directly conflicting applicable amendments of equal authority require review unless explicit precedence resolves them. Arrival order carries no authority. Suspend the affected case and withhold its current deadline, draft and potential value until resolved. Keep prior decisions inspectable.
++| Requirement | Observable test |
++|---|---|
++| Agency | A real model selects a subgoal and component connections from observations. A different legal choice changes the world. |
++| Consequence | Reverse gravity with and without a load-bearing connection. Measure displacement and whether the climb was interrupted. |
++| Personal adaptation | Compare equivalent worlds with and without recorded disruptions. Report strategy frequencies and outcomes across all trials. |
++| Functional sweater | Each load-bearing wearable connection is visible on Bernard. Disconnect it and rerun the same physical test. |
++| Persistence | Restart the process and reproduce the same world and accepted decisions from stored events. |
++| Sponsor integration | A real Sprite uses a genuine connector. For the Box demonstration one world imports another's tested design, checks local compatibility and records its result. |
+ 
+-The public exercise presents recorded results of the actual evaluator. It demonstrates the effect of changing evidence. The private scheduled run proves autonomy. Neither establishes support for arbitrary merchants.
++The first fall and later successful defense are desirable outcomes. Permit early precautions, failed inventions, ordinary climbs and unexpected solutions. Never force a fall for the camera.
+ 
+-## 6. Release decision
++## Scope and priorities
+ 
+-Ship only after the checks in [TASKS.md](TASKS.md) pass. A static animation alone cannot satisfy R01 or R05. Missing live integration must be disclosed as a blocker. Protect the scheduled investigation, appeals history, printable dossier and distinctive Bureau interface before adding any optional feature.
++Prove the headless agent first. Start with up and down gravity, one rail, a fixed eye, a steel patch, rope, hook, magnet and sweater sockets. Add an expressive 3D cutaway and two wearable effects after the proof. A native scheduled run should leave inspectable evidence of independent activity.
+ 
+-| Companion | Authority |
+-|---|---|
+-| [ARCHITECTURE.md](ARCHITECTURE.md) | Runtime, persistence, trust boundaries and failure behavior |
+-| [DESIGN.md](DESIGN.md) | Interface, interaction and accessibility |
+-| [TASKS.md](TASKS.md) | Dependency order, tests and release gates |
+-| [DEMO.md](DEMO.md) | Fixtures, rehearsal, recording and submission |
+-| [AGENTS.md](AGENTS.md) | Instructions for development agents |
++Prioritize the Ugliest Sweater creative award, then the Box partner demonstration. Avoid claims of model training, unlimited invention, guaranteed prizes or continuous execution. Defer six-axis physics, an extra game mode, unrestricted multiplayer, hunger, vector search and arbitrary generated meshes. See [TASKS.md](TASKS.md) for release decisions.

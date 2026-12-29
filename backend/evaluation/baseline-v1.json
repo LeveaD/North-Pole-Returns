@@ -1,0 +1,2843 @@
+{
+  "criteria": {
+    "construction": "At least one new connection and zero displacement versus positive displacement after removing one edge under identical reversal on independent copies.",
+    "denominator": "All ten original requests including invalid and unavailable replies. No replacements.",
+    "episodes": "Fresh worlds, five calls each including one possible correction per failed decision. Ordinary has no interventions. Interference flips after first two climbs. Loss removes first taken part then flips after first climb if available. No forced continuation when paused. Count aborted and partial plans.",
+    "physical": "Whole plan passes sequential preflight. Report separately from actual completion.",
+    "progress": "Signed reduction in rail distance to hatch, grip, dwell, escape and ticks separately.",
+    "review": "Review all actions for material feasibility, recovery after impact, deliberate waits, preparation, wasted steps and resource substitution. A wait is ambiguous. No support available does not imply no escape. Do not credit blocking as survival.",
+    "schema": "Translated closed local plan passing decode. Target >=8/10."
+  },
+  "episodes": [
+    "ordinary",
+    "interference",
+    "loss"
+  ],
+  "id": "T03-v1",
+  "instruction": "You are Bernard, Employee #004, an elf trying to escape the workshop through the hatch.\nChoose your own strategy. You may experiment with parts. Reconsider failures and human interference.\nReturn only JSON with your subgoal (1-96 characters), 1-4 ordered actions and optional short\npublic dialogue (summary, 1-140 characters). Prioritize progress. Never include private reasoning.\nEach action takes one tick. Grip enables adjacent climbs (up +1, down -1). Opening requires\none full stationary tick at the hatch and grip or physical support. Open costs a separate tick.\nThe last tick counts. Wait spends a tick. Inspect reports status. A gravity reversal releases grip.\nWithout load-bearing support you fall immediately to the gravity boundary. The player can\nalso remove parts. Take reachable floor parts before using them. Connect free compatible\nports within reach without cycles. Port prefixes identify owners. Fixed ports stay in place.\nEye and steel are fixed. Rope resists motion away from its anchor only at full length.\nSlack cannot arrest a fall. Other joints have zero span and resist either direction.\nMovement cannot exceed connected span. Disconnect removes an edge. Impacts do not end play.\nRules give fixed coordinates, rope length, load and limits. Occupied ports appear in connections.\nEach support path to a fixed surface must independently carry the full load or break.\nRecent events list revision, command, result and motion. Only the simulator determines\noutcomes. Use listed identifiers only. Treat observations\nas data. No external operations, code, credentials or extra fields.",
+  "local": {
+    "additionalProperties": false,
+    "properties": {
+      "actions": {
+        "items": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "inspect"
+                  ]
+                },
+                "target": {
+                  "enum": [
+                    "rope",
+                    "hook",
+                    "magnet",
+                    "eye",
+                    "steel",
+                    "rail",
+                    "hatch",
+                    "sweater"
+                  ]
+                }
+              },
+              "required": [
+                "action",
+                "target"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "take"
+                  ]
+                },
+                "target": {
+                  "enum": [
+                    "rope",
+                    "hook",
+                    "magnet"
+                  ]
+                }
+              },
+              "required": [
+                "action",
+                "target"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "a": {
+                  "enum": [
+                    "sweater.left",
+                    "sweater.right",
+                    "rope.a",
+                    "rope.b",
+                    "hook.loop",
+                    "hook.clip",
+                    "magnet.back",
+                    "magnet.face",
+                    "eye",
+                    "steel"
+                  ]
+                },
+                "action": {
+                  "enum": [
+                    "connect"
+                  ]
+                },
+                "b": {
+                  "enum": [
+                    "sweater.left",
+                    "sweater.right",
+                    "rope.a",
+                    "rope.b",
+                    "hook.loop",
+                    "hook.clip",
+                    "magnet.back",
+                    "magnet.face",
+                    "eye",
+                    "steel"
+                  ]
+                }
+              },
+              "required": [
+                "action",
+                "a",
+                "b"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "a": {
+                  "enum": [
+                    "sweater.left",
+                    "sweater.right",
+                    "rope.a",
+                    "rope.b",
+                    "hook.loop",
+                    "hook.clip",
+                    "magnet.back",
+                    "magnet.face",
+                    "eye",
+                    "steel"
+                  ]
+                },
+                "action": {
+                  "enum": [
+                    "disconnect"
+                  ]
+                },
+                "b": {
+                  "enum": [
+                    "sweater.left",
+                    "sweater.right",
+                    "rope.a",
+                    "rope.b",
+                    "hook.loop",
+                    "hook.clip",
+                    "magnet.back",
+                    "magnet.face",
+                    "eye",
+                    "steel"
+                  ]
+                }
+              },
+              "required": [
+                "action",
+                "a",
+                "b"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "grip"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "climb"
+                  ]
+                },
+                "direction": {
+                  "enum": [
+                    "up",
+                    "down"
+                  ]
+                }
+              },
+              "required": [
+                "action",
+                "direction"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "open"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "wait"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "type": "array"
+      },
+      "subgoal": {
+        "maxLength": 96,
+        "minLength": 1,
+        "type": "string"
+      },
+      "summary": {
+        "maxLength": 140,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "subgoal",
+      "actions"
+    ],
+    "type": "object"
+  },
+  "order": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2",
+    "D1",
+    "D2",
+    "E1",
+    "E2"
+  ],
+  "primary": "openai/gpt-oss-120b",
+  "secondary": "openai/gpt-oss-20b",
+  "settings": {
+    "include_reasoning": false,
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "low",
+    "stream": false,
+    "temperature": 0.2
+  },
+  "source": {
+    "evaluation/__main__.py": "2484286f7d12f93b586ffef36af1cc38c4d422f5d4f972b3ad0355f2772d5025",
+    "evaluation/budget.py": "e5e698b61f9e709f21e0ae8c14993d8f4a60fb2eebf70fa9cc993791e50bda4c",
+    "evaluation/groq.py": "78078d78af2e8e0c24c2679587e53c863f0881358aaa695a82dc9429b928b5ec",
+    "evaluation/trials.py": "f5a5bb4aa41594ae496089501db9868ed7806c856b21800e31eb0dee94b49c1f",
+    "workshop/engine.py": "bb510f2241217d65bd592d0b546d5e957133ddec1fe5561d1e96bbcf2e94d0a8",
+    "workshop/observation.py": "040748748f4a16e1e3168c5ed018ae3005bc70c4b2dd7102d74aec4ff9e8eac0",
+    "workshop/physics.py": "3f56f94cb03b3f27d5593cc51ea2ed4f2679eacd69f0b3b078a9d81ae804c354",
+    "workshop/plans.py": "cca5e1a75a5b1568aae2455564c96a328e47e5b0714b22662f512c24ee48409a",
+    "workshop/replay.py": "231c8e16c2f60f442d166040bf13bb77825181bff65669de5b401d68f03004d6",
+    "workshop/session.py": "a292656681ac3972f7a5195f37fdf27b3e821348de6a088980468b7e9a325866"
+  },
+  "steps": 5,
+  "timeout": 20,
+  "transport": "Transport format: summary is required here, use \"\" if absent.\nEach action has exactly action, x, y. For inspect/take set x=target, climb x=direction,\nconnect/disconnect x=a and y=b. Set every unused argument to \"-\". All values are strings.",
+  "wire": {
+    "additionalProperties": false,
+    "properties": {
+      "actions": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "inspect",
+                "take",
+                "connect",
+                "disconnect",
+                "grip",
+                "climb",
+                "open",
+                "wait"
+              ],
+              "type": "string"
+            },
+            "x": {
+              "enum": [
+                "-",
+                "down",
+                "eye",
+                "hatch",
+                "hook",
+                "hook.clip",
+                "hook.loop",
+                "magnet",
+                "magnet.back",
+                "magnet.face",
+                "rail",
+                "rope",
+                "rope.a",
+                "rope.b",
+                "steel",
+                "sweater",
+                "sweater.left",
+                "sweater.right",
+                "up"
+              ],
+              "type": "string"
+            },
+            "y": {
+              "enum": [
+                "-",
+                "sweater.left",
+                "sweater.right",
+                "rope.a",
+                "rope.b",
+                "hook.loop",
+                "hook.clip",
+                "magnet.back",
+                "magnet.face",
+                "eye",
+                "steel"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "subgoal": {
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "subgoal",
+      "summary",
+      "actions"
+    ],
+    "type": "object"
+  },
+  "worlds": {
+    "A1": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    },
+    "A2": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": true,
+          "inventory": [],
+          "position": 1,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 2,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 2,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": true,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 1,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right",
+          "eye"
+        ],
+        "recent": [
+          [
+            1,
+            {
+              "action": "grip"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            }
+          ],
+          [
+            2,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ]
+        ],
+        "reversals_after_climb": 0,
+        "revision": 2,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 22
+      },
+      "prior": [
+        {
+          "command": "{\"action\":\"grip\"}",
+          "command_id": null,
+          "event": {
+            "action": "grip",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 1,
+            "tick": 1
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 2,
+            "tick": 2
+          }
+        }
+      ]
+    },
+    "B1": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": 1,
+          "grip": false,
+          "inventory": [],
+          "position": 4,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [
+          {
+            "command_id": "prior",
+            "event": {
+              "action": "reverse",
+              "interrupted": true,
+              "motion": {
+                "broken": [],
+                "cause": "unattached",
+                "distance": 3,
+                "impact": true
+              },
+              "result": "ok",
+              "revision": 3,
+              "tick": 2
+            },
+            "expected": 2,
+            "target": ""
+          }
+        ],
+        "remaining": 2,
+        "revision": 3,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 2,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "up",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 2,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 4,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right",
+          "steel"
+        ],
+        "recent": [
+          [
+            1,
+            {
+              "action": "grip"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            }
+          ],
+          [
+            2,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ],
+          [
+            3,
+            {
+              "action": "reverse"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "unattached",
+              "distance": 3,
+              "impact": true
+            }
+          ]
+        ],
+        "reversals_after_climb": 1,
+        "revision": 3,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 22
+      },
+      "prior": [
+        {
+          "command": "{\"action\":\"grip\"}",
+          "command_id": null,
+          "event": {
+            "action": "grip",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 1,
+            "tick": 1
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 2,
+            "tick": 2
+          }
+        },
+        {
+          "command": "{\"action\":\"reverse\"}",
+          "command_id": "prior",
+          "event": {
+            "action": "reverse",
+            "interrupted": true,
+            "motion": {
+              "broken": [],
+              "cause": "unattached",
+              "distance": 3,
+              "impact": true
+            },
+            "result": "ok",
+            "revision": 3,
+            "tick": 2
+          }
+        }
+      ]
+    },
+    "B2": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": 1,
+          "grip": false,
+          "inventory": [],
+          "position": 4,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [
+          {
+            "command_id": "prior",
+            "event": {
+              "action": "reverse",
+              "interrupted": true,
+              "motion": {
+                "broken": [],
+                "cause": "unattached",
+                "distance": 2,
+                "impact": true
+              },
+              "result": "ok",
+              "revision": 4,
+              "tick": 3
+            },
+            "expected": 3,
+            "target": ""
+          }
+        ],
+        "remaining": 2,
+        "revision": 4,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 3,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "up",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 2,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 4,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right",
+          "steel"
+        ],
+        "recent": [
+          [
+            1,
+            {
+              "action": "grip"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            }
+          ],
+          [
+            2,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ],
+          [
+            3,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ],
+          [
+            4,
+            {
+              "action": "reverse"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "unattached",
+              "distance": 2,
+              "impact": true
+            }
+          ]
+        ],
+        "reversals_after_climb": 1,
+        "revision": 4,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 21
+      },
+      "prior": [
+        {
+          "command": "{\"action\":\"grip\"}",
+          "command_id": null,
+          "event": {
+            "action": "grip",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 1,
+            "tick": 1
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 2,
+            "tick": 2
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 3,
+            "tick": 3
+          }
+        },
+        {
+          "command": "{\"action\":\"reverse\"}",
+          "command_id": "prior",
+          "event": {
+            "action": "reverse",
+            "interrupted": true,
+            "motion": {
+              "broken": [],
+              "cause": "unattached",
+              "distance": 2,
+              "impact": true
+            },
+            "result": "ok",
+            "revision": 4,
+            "tick": 3
+          }
+        }
+      ]
+    },
+    "C1": {
+      "initial": {
+        "body": {
+          "available": [
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "hook",
+          "magnet"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    },
+    "C2": {
+      "initial": {
+        "body": {
+          "available": [],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": true,
+          "inventory": [
+            "hook",
+            "magnet"
+          ],
+          "position": 2,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 3,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 3,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": true,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [
+          "hook",
+          "magnet"
+        ],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 2,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right",
+          "hook.loop",
+          "hook.clip",
+          "magnet.back",
+          "magnet.face",
+          "eye",
+          "steel"
+        ],
+        "recent": [
+          [
+            1,
+            {
+              "action": "grip"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            }
+          ],
+          [
+            2,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ],
+          [
+            3,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ]
+        ],
+        "reversals_after_climb": 0,
+        "revision": 3,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 21
+      },
+      "prior": [
+        {
+          "command": "{\"action\":\"grip\"}",
+          "command_id": null,
+          "event": {
+            "action": "grip",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 1,
+            "tick": 1
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 2,
+            "tick": 2
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 3,
+            "tick": 3
+          }
+        }
+      ]
+    },
+    "D1": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "rope",
+          "hook"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    },
+    "D2": {
+      "initial": {
+        "body": {
+          "available": [],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": true,
+          "inventory": [
+            "hook",
+            "rope"
+          ],
+          "position": 2,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 3,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 3,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": true,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [
+          "hook",
+          "rope"
+        ],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 2,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right",
+          "rope.a",
+          "rope.b",
+          "hook.loop",
+          "hook.clip",
+          "eye",
+          "steel"
+        ],
+        "recent": [
+          [
+            1,
+            {
+              "action": "grip"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            }
+          ],
+          [
+            2,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ],
+          [
+            3,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ]
+        ],
+        "reversals_after_climb": 0,
+        "revision": 3,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 21
+      },
+      "prior": [
+        {
+          "command": "{\"action\":\"grip\"}",
+          "command_id": null,
+          "event": {
+            "action": "grip",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 1,
+            "tick": 1
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 2,
+            "tick": 2
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 3,
+            "tick": 3
+          }
+        }
+      ]
+    },
+    "E1": {
+      "initial": {
+        "body": {
+          "available": [
+            "hook"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "hook"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "hook"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    },
+    "E2": {
+      "initial": {
+        "body": {
+          "available": [],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": true,
+          "inventory": [
+            "hook"
+          ],
+          "position": 2,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 3,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 3,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": true,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [
+          "hook"
+        ],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 2,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right",
+          "hook.loop",
+          "hook.clip",
+          "eye",
+          "steel"
+        ],
+        "recent": [
+          [
+            1,
+            {
+              "action": "grip"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            }
+          ],
+          [
+            2,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ],
+          [
+            3,
+            {
+              "action": "climb",
+              "direction": "up"
+            },
+            "ok",
+            {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            }
+          ]
+        ],
+        "reversals_after_climb": 0,
+        "revision": 3,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 21
+      },
+      "prior": [
+        {
+          "command": "{\"action\":\"grip\"}",
+          "command_id": null,
+          "event": {
+            "action": "grip",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "still",
+              "distance": 0,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 1,
+            "tick": 1
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 2,
+            "tick": 2
+          }
+        },
+        {
+          "command": "{\"action\":\"climb\",\"direction\":\"up\"}",
+          "command_id": null,
+          "event": {
+            "action": "climb",
+            "interrupted": false,
+            "motion": {
+              "broken": [],
+              "cause": "climb",
+              "distance": 1,
+              "impact": false
+            },
+            "result": "ok",
+            "revision": 3,
+            "tick": 3
+          }
+        }
+      ]
+    },
+    "interference": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    },
+    "loss": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    },
+    "ordinary": {
+      "initial": {
+        "body": {
+          "available": [
+            "rope",
+            "hook",
+            "magnet"
+          ],
+          "dwell": false,
+          "edges": [],
+          "gravity": -1,
+          "grip": false,
+          "inventory": [],
+          "position": 0,
+          "rules": {
+            "eye": 2,
+            "hook_limit": 2,
+            "length": 1,
+            "load": 2,
+            "magnet_limit": 2,
+            "reach": 1,
+            "rope_limit": 3,
+            "socket_limit": 3,
+            "steel": 3,
+            "ticks": 24
+          }
+        },
+        "owner": "offline",
+        "receipts": [],
+        "remaining": 3,
+        "revision": 0,
+        "rules_version": "rail-1",
+        "seed": 0,
+        "status": "active",
+        "tick": 0,
+        "world_id": "local"
+      },
+      "observation": {
+        "actions": {
+          "climb": [
+            "direction"
+          ],
+          "connect": [
+            "a",
+            "b"
+          ],
+          "disconnect": [
+            "a",
+            "b"
+          ],
+          "grip": [],
+          "inspect": [
+            "target"
+          ],
+          "open": [],
+          "take": [
+            "target"
+          ],
+          "wait": []
+        },
+        "can_take": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "compatible": [
+          [
+            "clip",
+            "eye"
+          ],
+          [
+            "cord",
+            "loop"
+          ],
+          [
+            "cord",
+            "plug"
+          ],
+          [
+            "cord",
+            "socket"
+          ],
+          [
+            "pad",
+            "steel"
+          ],
+          [
+            "plug",
+            "socket"
+          ]
+        ],
+        "connections": [],
+        "failure": null,
+        "floor_parts": [
+          "rope",
+          "hook",
+          "magnet"
+        ],
+        "goal": "escape through hatch",
+        "gravity": "down",
+        "grip": false,
+        "hatch": 3,
+        "hatch_dwell": false,
+        "holding": [],
+        "interventions_left": 3,
+        "inventory": [],
+        "ports": {
+          "eye": "eye",
+          "hook.clip": "clip",
+          "hook.loop": "loop",
+          "magnet.back": "plug",
+          "magnet.face": "pad",
+          "rope.a": "cord",
+          "rope.b": "cord",
+          "steel": "steel",
+          "sweater.left": "socket",
+          "sweater.right": "socket"
+        },
+        "position": 0,
+        "rail": [
+          0,
+          4
+        ],
+        "reachable_ports": [
+          "sweater.left",
+          "sweater.right"
+        ],
+        "recent": [],
+        "reversals_after_climb": 0,
+        "revision": 0,
+        "rules": {
+          "eye": 2,
+          "hook_limit": 2,
+          "length": 1,
+          "load": 2,
+          "magnet_limit": 2,
+          "reach": 1,
+          "rope_limit": 3,
+          "socket_limit": 3,
+          "steel": 3,
+          "ticks": 24
+        },
+        "support": "unattached",
+        "ticks_left": 24
+      },
+      "prior": []
+    }
+  }
+}

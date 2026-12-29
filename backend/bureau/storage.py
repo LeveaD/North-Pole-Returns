@@ -1,12 +1,15 @@
 """Local schema installation. Never opens an owner database on API import."""
 import argparse
+import errno
 import os
 import sqlite3
+import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-MIGRATIONS = (Path(__file__).parent / "migrations" / "001_initial.sql",)
+SQL = Path(__file__).parent / "migrations"
+MIGRATIONS = (SQL / "001_initial.sql", SQL / "002_inventory.sql")
 REPOSITORY = Path(__file__).resolve().parents[2]
 
 
@@ -49,6 +52,27 @@ def database(directory: Path) -> Iterator[sqlite3.Connection]:
         yield db
     finally:
         db.close()
+
+
+@contextmanager
+def scan_lock(db: sqlite3.Connection) -> Iterator[bool]:
+    """Use an OS lock independent of SQLite so reads remain possible during parsing."""
+    path = Path(db.execute("PRAGMA database_list").fetchone()[2]).with_name("scan.lock")
+    with path.open("a+b") as handle:
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            if exc.errno not in (errno.EACCES, errno.EAGAIN):
+                raise
+            yield False
+        else:
+            yield True  # Closing the handle also releases the lock on exceptions.
 
 
 def main() -> None:

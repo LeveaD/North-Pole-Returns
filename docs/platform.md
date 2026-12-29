@@ -4,7 +4,7 @@
 
 ## Access and isolation
 
-Start with the [owner's Windows setup](windows-setup.md). The remaining commands are the engineering runbook for an authorized target. They have not been run remotely. No target is ready, no paid usage is approved and the inference budget is $0. Even discovery or exec can involve runtime usage. Keep Gate A open.
+Start with the [owner's Windows setup](windows-setup.md). On Dec 28 the CLI authenticated successfully. Read-only inspection found one organization and zero Sprites. The owner reported creating a dedicated synthetic Box account. No grant or target has been verified. The commands below remain unexecuted against a target. No paid usage is approved and the inference budget is $0. Even discovery or exec can involve runtime usage. Keep Gate A open.
 
 Use only an approved organization and dedicated Sprite. Review any cost before provisioning or enabling a schedule. Set PowerShell variables `$fly` to the CLI path (locally `.\.local\flyctl\flyctl.exe`), `$org` to the organization slug and `$sprite` to the target. Keep outputs private.
 
